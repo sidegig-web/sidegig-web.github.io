@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kishor Karthik — Independent Web Designer &amp; Developer</title>
+  <meta name="description" content="Thoughtful design. Considered development. Digital experiences built with purpose by Kishor Karthik." />
+
+  <!-- Google Fonts: Space Grotesk & DM Sans (plus Instrument Serif for Atelier editorial preview specimen) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F4F0E6',
+            ink: '#191A18',
+            cobalt: '#3159D9',
+            amber: '#E9A13B',
+            sage: '#DCE5CF',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+            editorial: ['"Instrument Serif"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Swiss Editorial & Neo-Brutalist Styles -->
+  <style>
+    :root {
+      --bg-paper: #F4F0E6;
+      --ink-black: #191A18;
+      --accent-cobalt: #3159D9;
+      --accent-orange: #E9A13B;
+      --accent-sage: #DCE5CF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg-paper);
+      color: var(--ink-black);
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-black);
+      overflow-x: hidden;
+    }
+
+    /* Crisp selection styling */
+    ::selection {
+      background-color: var(--ink-black);
+      color: var(--bg-paper);
+    }
+
+    /* Accessible high-contrast keyboard focus rings */
+    :focus-visible {
+      outline: 2px solid var(--accent-cobalt);
+      outline-offset: 2px;
+    }
+
+    /* Subtle architectural grid hairline background utility */
+    .swiss-grid-bg {
+      background-size: 64px 64px;
+      background-image: 
+        linear-gradient(to right, rgba(25, 26, 24, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(25, 26, 24, 0.045) 1px, transparent 1px);
+    }
+
+    /* Restrained neo-brutalist offset frame (zero border-radius, crisp 1px border) */
+    .editorial-frame {
+      border: 1px solid var(--ink-black);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .editorial-frame:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 5px 5px 0px var(--ink-black);
+    }
+
+    /* Button tactile ink fill transition */
+    .btn-ink {
+      position: relative;
+      border: 1px solid var(--ink-black);
+      background-color: var(--ink-black);
+      color: var(--bg-paper);
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-ink:hover {
+      background-color: var(--accent-cobalt);
+      border-color: var(--ink-black);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--ink-black);
+      background-color: transparent;
+      color: var(--ink-black);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--ink-black);
+      color: var(--bg-paper);
+    }
+
+    /* Subtle image scale inside framed windows */
+    .project-photo {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .group:hover .project-photo {
+      transform: scale(1.03);
+    }
+
+    /* Case study drawer slide animation */
+    #case-study-drawer {
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    #case-study-panel {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #case-study-drawer.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #case-study-drawer.is-open #case-study-panel {
+      transform: translateX(0);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F0E6;
+      border-left: 1px solid #191A18;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #191A18;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3159D9;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink selection:bg-ink selection:text-paper">
+
+  <!-- Skip to Main Content for Screen Readers & Keyboard Users -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:text-paper focus:px-4 focus:py-2 focus:text-sm focus:font-medium">
+    Skip to main content
+  </a>
+
+  <!-- =====================================================================
+       A. HEADER — Lightweight, architectural Swiss top bar
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-paper/95 backdrop-blur-sm border-b border-ink">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <!-- Primary Wordmark -->
+      <a href="#top" class="font-display font-bold text-base sm:text-lg tracking-[-0.03em] uppercase text-ink flex items-center gap-2.5 group">
+        <span class="inline-block w-2.5 h-2.5 bg-ink group-hover:bg-cobalt transition-colors" aria-hidden="true"></span>
+        <span>KISHOR KARTHIK</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden sm:flex items-center gap-8 text-sm font-medium">
+        <a href="#work" class="py-1 text-ink/80 hover:text-ink border-b border-transparent hover:border-ink transition-colors">
+          Work
+        </a>
+        <a href="#about" class="py-1 text-ink/80 hover:text-ink border-b border-transparent hover:border-ink transition-colors">
+          About
+        </a>
+        <a href="#contact" class="py-1 text-ink/80 hover:text-ink border-b border-transparent hover:border-ink transition-colors">
+          Contact
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Open navigation menu"
+        class="sm:hidden p-2 -mr-2 text-ink hover:bg-ink hover:text-paper transition-colors border border-transparent focus:border-ink"
+      >
+        <i data-lucide="menu" class="w-5 h-5" id="menu-icon-open"></i>
+        <i data-lucide="x" class="w-5 h-5 hidden" id="menu-icon-close"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-nav-drawer" class="hidden sm:hidden border-t border-ink bg-paper">
+      <nav aria-label="Mobile Navigation" class="flex flex-col divide-y divide-ink">
+        <a href="#work" class="mobile-nav-link px-5 py-4 font-display text-lg font-medium flex items-center justify-between hover:bg-sage transition-colors">
+          <span>Work</span>
+          <span class="text-xs font-mono uppercase tracking-wider text-ink/60">01 — 03</span>
+        </a>
+        <a href="#about" class="mobile-nav-link px-5 py-4 font-display text-lg font-medium flex items-center justify-between hover:bg-sage transition-colors">
+          <span>About</span>
+          <span class="text-xs font-mono uppercase tracking-wider text-ink/60">Practice</span>
+        </a>
+        <a href="#contact" class="mobile-nav-link px-5 py-4 font-display text-lg font-medium flex items-center justify-between hover:bg-sage transition-colors">
+          <span>Contact</span>
+          <span class="text-xs font-mono uppercase tracking-wider text-ink/60">Inquire</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =====================================================================
+         B. HERO — Asymmetric Swiss Editorial Grid & Typography
+    ====================================================================== -->
+    <section id="top" class="border-b border-ink swiss-grid-bg">
+      <div class="max-w-[1400px] mx-auto">
+        <!-- Top Metadata Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-12 border-b border-ink text-xs uppercase tracking-[0.12em] font-medium">
+          <div class="md:col-span-8 px-5 sm:px-8 lg:px-12 py-3.5 border-b md:border-b-0 md:border-r border-ink flex items-center justify-between">
+            <span class="flex items-center gap-2">
+              <span class="w-2 h-2 bg-cobalt inline-block" aria-hidden="true"></span>
+              Independent Web Designer &amp; Developer
+            </span>
+            <span class="hidden sm:inline text-ink/60">EDITION 2026</span>
+          </div>
+          <div class="md:col-span-4 px-5 sm:px-8 lg:px-12 py-3.5 bg-sage/50 flex items-center justify-between">
+            <span>Selected Practice</span>
+            <span class="font-display font-semibold">01 / PORTFOLIO</span>
+          </div>
+        </div>
+
+        <!-- Main Asymmetric Hero Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left / Primary Typographic Field (8 cols) -->
+          <div class="lg:col-span-8 px-5 sm:px-8 lg:px-12 py-14 sm:py-20 lg:py-28 lg:border-r border-ink flex flex-col justify-between">
+            <div>
+              <p class="text-xs sm:text-sm uppercase tracking-[0.14em] text-ink/70 font-medium mb-6">
+                Thoughtful design. Considered development. Digital experiences built with purpose.
+              </p>
+
+              <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-[4.5rem] leading-[1.02] tracking-[-0.035em] text-ink max-w-3xl">
+                Building digital experiences.
+              </h1>
+            </div>
+
+            <div class="mt-10 sm:mt-14 pt-8 border-t border-ink/20 flex flex-col sm:flex-row sm:items-end justify-between gap-8">
+              <p class="text-lg sm:text-xl leading-relaxed text-ink max-w-xl font-normal">
+                Thoughtful design and considered development for businesses, brands and ideas.
+              </p>
+
+              <a
+                href="#work"
+                class="btn-ink inline-flex items-center justify-between gap-4 px-6 py-3.5 text-sm font-display font-medium uppercase tracking-[0.08em] shrink-0 group"
+              >
+                <span>Explore Selected Work</span>
+                <i data-lucide="arrow-down-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right / Editorial Positioning Column (4 cols) -->
+          <div class="lg:col-span-4 flex flex-col justify-between border-t lg:border-t-0 border-ink bg-paper">
+            <!-- Top Editorial Statement Block -->
+            <div class="px-5 sm:px-8 lg:px-10 py-10 lg:py-14 border-b border-ink">
+              <div class="text-xs font-display uppercase tracking-[0.14em] text-ink/60 mb-4">
+                Discipline &amp; Craft
+              </div>
+              <p class="text-base sm:text-lg leading-relaxed text-ink/90">
+                I bring together visual storytelling, functional interfaces and clean frontend development.
+              </p>
+            </div>
+
+            <!-- Structured Swiss Index Block -->
+            <div class="grid grid-cols-2 divide-x divide-ink border-b border-ink text-xs">
+              <div class="p-5 sm:px-8 lg:px-6">
+                <span class="block text-ink/50 uppercase tracking-wider mb-1">Focus</span>
+                <span class="font-display font-semibold text-sm text-ink">Web &amp; Brand Systems</span>
+              </div>
+              <div class="p-5 sm:px-8 lg:px-6">
+                <span class="block text-ink/50 uppercase tracking-wider mb-1">Execution</span>
+                <span class="font-display font-semibold text-sm text-ink">Bespoke Frontend</span>
+              </div>
+            </div>
+
+            <!-- Accent Color Matrix Bar -->
+            <div class="px-5 sm:px-8 lg:px-10 py-6 flex items-center justify-between bg-paper">
+              <span class="text-xs font-mono uppercase tracking-wider text-ink/70">Index 01–03 Below</span>
+              <div class="flex items-center gap-2" aria-hidden="true">
+                <span class="w-4 h-4 bg-sage border border-ink"></span>
+                <span class="w-4 h-4 bg-cobalt border border-ink"></span>
+                <span class="w-4 h-4 bg-amber border border-ink"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         C. SELECTED WORK — Three Distinct Art-Directed Compositions
+    ====================================================================== -->
+    <section id="work" aria-labelledby="work-heading" class="border-b border-ink">
+      <div class="max-w-[1400px] mx-auto">
+        <!-- Section Header Bar -->
+        <div class="px-5 sm:px-8 lg:px-12 py-10 sm:py-12 border-b border-ink flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-display uppercase tracking-[0.14em] text-cobalt font-semibold block mb-2">
+              Selected Work (2025 — 2026)
+            </span>
+            <h2 id="work-heading" class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.03em] text-ink">
+              Featured Projects
+            </h2>
+          </div>
+          <p class="text-sm text-ink/75 max-w-md">
+            Three independent engagements spanning architectural editorial, high-contrast SaaS analytics, and tactile specialty ecommerce.
+          </p>
+        </div>
+
+        <!-- =================================================================
+             PROJECT 01 — ATELIER (Architecture & Interiors)
+             Composition: Asymmetric 5 / 7 Split with Muted Sage (#DCE5CF)
+             Editorial Architecture Monograph & Spatial Specimen Preview
+        ================================================================== -->
+        <article class="border-b border-ink group">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left Editorial Brief Column (5 cols) -->
+            <div class="lg:col-span-5 px-5 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16 lg:border-r border-ink flex flex-col justify-between bg-paper">
+              <div>
+                <div class="flex items-center justify-between gap-4 pb-6 mb-8 border-b border-ink/20">
+                  <span class="font-display font-bold text-sm tracking-[0.12em] uppercase">
+                    Project 01
+                  </span>
+                  <span class="px-3 py-1 text-xs font-medium uppercase tracking-wider bg-sage border border-ink text-ink">
+                    Architecture &amp; Interiors
+                  </span>
+                </div>
+
+                <h3 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.03em] text-ink mb-4">
+                  Atelier
+                </h3>
+
+                <p class="text-base sm:text-lg leading-relaxed text-ink/85 mb-8">
+                  A premium digital presence for an independent architecture and interior design practice.
+                </p>
+
+                <!-- Art Direction Notes -->
+                <dl class="grid grid-cols-2 gap-4 pt-6 border-t border-ink/20 text-xs">
+                  <div>
+                    <dt class="uppercase tracking-wider text-ink/50 mb-1">Visual Direction</dt>
+                    <dd class="font-medium text-ink">Editorial typography, quiet pacing, natural light</dd>
+                  </div>
+                  <div>
+                    <dt class="uppercase tracking-wider text-ink/50 mb-1">Deliverables</dt>
+                    <dd class="font-medium text-ink">Digital monograph, project archive, frontend build</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="mt-10 pt-6 border-t border-ink flex items-center justify-between">
+                <button
+                  type="button"
+                  data-project="atelier"
+                  class="open-case-study inline-flex items-center gap-3 font-display font-semibold text-sm uppercase tracking-[0.08em] text-ink hover:text-cobalt transition-colors py-1"
+                >
+                  <span>View Project Case Study</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+                <span class="text-xs font-mono text-ink/50">01 / ATELIER</span>
+              </div>
+            </div>
+
+            <!-- Right Visual Showcase Canvas (7 cols) — Muted Sage Field -->
+            <div class="lg:col-span-7 bg-sage p-6 sm:p-10 lg:p-14 flex items-center justify-center border-t lg:border-t-0 border-ink">
+              <!-- Bespoke Browser / Editorial Monograph Frame -->
+              <div class="w-full max-w-2xl bg-[#F8F6F1] editorial-frame overflow-hidden">
+                <!-- Minimalist Browser Bar -->
+                <div class="px-4 py-2.5 border-b border-ink bg-[#EFECE4] flex items-center justify-between text-[11px] font-mono text-ink/70">
+                  <div class="flex items-center gap-1.5" aria-hidden="true">
+                    <span class="w-2.5 h-2.5 border border-ink bg-paper"></span>
+                    <span class="w-2.5 h-2.5 border border-ink bg-paper"></span>
+                  </div>
+                  <span>atelier-practice.arch / monographs</span>
+                  <span>INDEX 2026</span>
+                </div>
+
+                <!-- Atelier Live Website Specimen -->
+                <div class="p-5 sm:p-8">
+                  <!-- Atelier Header -->
+                  <div class="flex items-baseline justify-between border-b border-ink/20 pb-4 mb-6">
+                    <span class="font-editorial text-2xl sm:text-3xl tracking-tight text-ink">Atelier Studio</span>
+                    <div class="flex gap-4 text-[11px] uppercase tracking-[0.15em] text-ink/70">
+                      <span>Works</span>
+                      <span>Practice</span>
+                      <span>Journal</span>
+                    </div>
+                  </div>
+
+                  <!-- Asymmetric Architectural Grid Inside Preview -->
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-stretch">
+                    <div class="sm:col-span-7 overflow-hidden border border-ink/30 bg-[#E5E0D5]">
+                      <img
+                        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80"
+                        alt="Minimalist concrete and warm timber architectural residence designed by Atelier"
+                        class="w-full h-56 sm:h-64 object-cover project-photo"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="sm:col-span-5 flex flex-col justify-between border border-ink/20 p-4 bg-paper/60">
+                      <div>
+                        <span class="text-[10px] uppercase tracking-[0.16em] text-ink/60 block mb-2">Monograph No. 14</span>
+                        <h4 class="font-editorial text-2xl leading-tight text-ink mb-2">
+                          Courtyard House in Limestone &amp; Oak
+                        </h4>
+                        <p class="text-xs leading-relaxed text-ink/75">
+                          Spatial restraint and daylight calibration across a private coastal residence.
+                        </p>
+                      </div>
+                      <div class="pt-4 mt-4 border-t border-ink/15 flex items-center justify-between text-[11px] font-mono">
+                        <span>Area: 420 m²</span>
+                        <span class="underline">Read Dossier →</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================================
+             PROJECT 02 — METRIC (SaaS & Technology)
+             Composition: Inverted 7 / 5 Split with Cobalt Blue (#3159D9)
+             High-Contrast Dark Interface Dashboard & Live Data Visualization
+        ================================================================== -->
+        <article class="border-b border-ink group">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left Visual Showcase Canvas (7 cols) — Cobalt Blue Field (Order 2 on mobile, 1 on desktop) -->
+            <div class="lg:col-span-7 order-2 lg:order-1 bg-cobalt p-6 sm:p-10 lg:p-14 flex items-center justify-center border-t lg:border-t-0 lg:border-r border-ink">
+              <!-- Dark-Mode Product UI Frame -->
+              <div class="w-full max-w-2xl bg-[#131413] text-[#F4F0E6] editorial-frame overflow-hidden">
+                <!-- App Top Bar -->
+                <div class="px-4 py-2.5 border-b border-white/15 bg-[#191A18] flex items-center justify-between text-[11px] font-mono text-white/70">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 bg-cobalt inline-block"></span>
+                    <span class="text-white font-semibold tracking-wider">METRIC // ANALYTICS OS</span>
+                  </div>
+                  <span class="px-2 py-0.5 bg-white/10 text-[10px] text-sage">LIVE TELEMETRY</span>
+                </div>
+
+                <!-- Dashboard Content -->
+                <div class="p-5 sm:p-7 space-y-5">
+                  <!-- KPI Row -->
+                  <div class="grid grid-cols-3 gap-3">
+                    <div class="border border-white/15 bg-[#191A18] p-3.5">
+                      <span class="text-[10px] uppercase tracking-wider text-white/50 block">Net Retention</span>
+                      <div class="mt-1 flex items-baseline justify-between">
+                        <span class="font-display font-bold text-lg sm:text-xl text-white">128.4%</span>
+                        <span class="text-[11px] font-mono text-sage">+6.2%</span>
+                      </div>
+                    </div>
+                    <div class="border border-white/15 bg-[#191A18] p-3.5">
+                      <span class="text-[10px] uppercase tracking-wider text-white/50 block">Active Cohorts</span>
+                      <div class="mt-1 flex items-baseline justify-between">
+                        <span class="font-display font-bold text-lg sm:text-xl text-white">42,890</span>
+                        <span class="text-[11px] font-mono text-amber">+14.1%</span>
+                      </div>
+                    </div>
+                    <div class="border border-white/15 bg-[#191A18] p-3.5">
+                      <span class="text-[10px] uppercase tracking-wider text-white/50 block">Query Latency</span>
+                      <div class="mt-1 flex items-baseline justify-between">
+                        <span class="font-display font-bold text-lg sm:text-xl text-white">18ms</span>
+                        <span class="text-[11px] font-mono text-sage">P99</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Custom SVG Data Visualization Panel -->
+                  <div class="border border-white/15 bg-[#191A18] p-4">
+                    <div class="flex items-center justify-between mb-3">
+                      <div>
+                        <span class="text-xs font-display font-medium text-white block">Revenue Attribution Velocity</span>
+                        <span class="text-[11px] text-white/50">30-day rolling cohort segmentation</span>
+                      </div>
+                      <div class="flex items-center gap-3 text-[10px] font-mono">
+                        <span class="flex items-center gap-1 text-cobalt"><span class="w-2 h-2 bg-cobalt inline-block"></span>Organic</span>
+                        <span class="flex items-center gap-1 text-amber"><span class="w-2 h-2 bg-amber inline-block"></span>Expansion</span>
+                      </div>
+                    </div>
+
+                    <!-- Crisp SVG Bar + Trend Line Chart -->
+                    <svg viewBox="0 0 520 130" class="w-full h-28 overflow-visible" role="img" aria-label="Analytics bar and trend chart showing steady revenue growth">
+                      <!-- Horizontal Grid Lines -->
+                      <line x1="0" y1="20" x2="520" y2="20" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                      <line x1="0" y1="65" x2="520" y2="65" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                      <line x1="0" y1="110" x2="520" y2="110" stroke="rgba(255,255,255,0.18)" />
+
+                      <!-- Data Bars -->
+                      <rect x="14" y="74" width="22" height="36" fill="#3159D9" />
+                      <rect x="56" y="66" width="22" height="44" fill="#3159D9" />
+                      <rect x="98" y="70" width="22" height="40" fill="#3159D9" />
+                      <rect x="140" y="54" width="22" height="56" fill="#3159D9" />
+                      <rect x="182" y="48" width="22" height="62" fill="#3159D9" />
+                      <rect x="224" y="52" width="22" height="58" fill="#3159D9" />
+                      <rect x="266" y="38" width="22" height="72" fill="#3159D9" />
+                      <rect x="308" y="34" width="22" height="76" fill="#3159D9" />
+                      <rect x="350" y="28" width="22" height="82" fill="#3159D9" />
+                      <rect x="392" y="24" width="22" height="86" fill="#3159D9" />
+                      <rect x="434" y="18" width="22" height="92" fill="#3159D9" />
+                      <rect x="476" y="12" width="22" height="98" fill="#DCE5CF" />
+
+                      <!-- Expansion Overlay Trendline -->
+                      <polyline
+                        fill="none"
+                        stroke="#E9A13B"
+                        stroke-width="2"
+                        points="25,68 67,60 109,62 151,48 193,42 235,44 277,31 319,27 361,21 403,18 445,13 487,8"
+                      />
+                      <circle cx="487" cy="8" r="3.5" fill="#E9A13B" />
+                    </svg>
+                  </div>
+
+                  <!-- Compact Data Table Footer -->
+                  <div class="grid grid-cols-3 text-[11px] font-mono border border-white/15 divide-x divide-white/15 bg-[#191A18]">
+                    <div class="px-3 py-2 text-white/70">PIPELINE: <span class="text-white">HEALTHY</span></div>
+                    <div class="px-3 py-2 text-white/70">EVENTS/S: <span class="text-white">14.2K</span></div>
+                    <div class="px-3 py-2 text-white/70">UPTIME: <span class="text-sage">99.99%</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Editorial Brief Column (5 cols) (Order 1 on mobile, 2 on desktop) -->
+            <div class="lg:col-span-5 order-1 lg:order-2 px-5 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16 flex flex-col justify-between bg-paper">
+              <div>
+                <div class="flex items-center justify-between gap-4 pb-6 mb-8 border-b border-ink/20">
+                  <span class="font-display font-bold text-sm tracking-[0.12em] uppercase">
+                    Project 02
+                  </span>
+                  <span class="px-3 py-1 text-xs font-medium uppercase tracking-wider bg-cobalt text-white border border-ink">
+                    SaaS &amp; Technology
+                  </span>
+                </div>
+
+                <h3 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.03em] text-ink mb-4">
+                  Metric
+                </h3>
+
+                <p class="text-base sm:text-lg leading-relaxed text-ink/85 mb-8">
+                  A digital experience for a modern analytics platform that helps businesses understand their data.
+                </p>
+
+                <!-- Art Direction Notes -->
+                <dl class="grid grid-cols-2 gap-4 pt-6 border-t border-ink/20 text-xs">
+                  <div>
+                    <dt class="uppercase tracking-wider text-ink/50 mb-1">Visual Direction</dt>
+                    <dd class="font-medium text-ink">High-contrast dark UI, crisp data visualisation</dd>
+                  </div>
+                  <div>
+                    <dt class="uppercase tracking-wider text-ink/50 mb-1">Deliverables</dt>
+                    <dd class="font-medium text-ink">Marketing site, interactive product UI system</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="mt-10 pt-6 border-t border-ink flex items-center justify-between">
+                <button
+                  type="button"
+                  data-project="metric"
+                  class="open-case-study inline-flex items-center gap-3 font-display font-semibold text-sm uppercase tracking-[0.08em] text-ink hover:text-cobalt transition-colors py-1"
+                >
+                  <span>View Project Case Study</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+                <span class="text-xs font-mono text-ink/50">02 / METRIC</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================================
+             PROJECT 03 — COMMON GROUNDS (Brand & Ecommerce)
+             Composition: Staggered Editorial Lookbook & Packaging Showcase
+             Accented with Warm Orange (#E9A13B)
+        ================================================================== -->
+        <article class="group">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left Editorial Brief Column (5 cols) -->
+            <div class="lg:col-span-5 px-5 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16 lg:border-r border-ink flex flex-col justify-between bg-paper">
+              <div>
+                <div class="flex items-center justify-between gap-4 pb-6 mb-8 border-b border-ink/20">
+                  <span class="font-display font-bold text-sm tracking-[0.12em] uppercase">
+                    Project 03
+                  </span>
+                  <span class="px-3 py-1 text-xs font-medium uppercase tracking-wider bg-amber border border-ink text-ink">
+                    Brand &amp; Ecommerce
+                  </span>
+                </div>
+
+                <h3 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.03em] text-ink mb-4">
+                  Common Grounds
+                </h3>
+
+                <p class="text-base sm:text-lg leading-relaxed text-ink/85 mb-8">
+                  An ecommerce experience for a specialty coffee brand focused on quality, everyday rituals and community.
+                </p>
+
+                <!-- Art Direction Notes -->
+                <dl class="grid grid-cols-2 gap-4 pt-6 border-t border-ink/20 text-xs">
+                  <div>
+                    <dt class="uppercase tracking-wider text-ink/50 mb-1">Visual Direction</dt>
+                    <dd class="font-medium text-ink">Warm photography, earthy tones, tactile packaging</dd>
+                  </div>
+                  <div>
+                    <dt class="uppercase tracking-wider text-ink/50 mb-1">Deliverables</dt>
+                    <dd class="font-medium text-ink">Storefront UX, subscription flow, brand storytelling</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="mt-10 pt-6 border-t border-ink flex items-center justify-between">
+                <button
+                  type="button"
+                  data-project="commongrounds"
+                  class="open-case-study inline-flex items-center gap-3 font-display font-semibold text-sm uppercase tracking-[0.08em] text-ink hover:text-cobalt transition-colors py-1"
+                >
+                  <span>View Project Case Study</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+                <span class="text-xs font-mono text-ink/50">03 / COMMON GROUNDS</span>
+              </div>
+            </div>
+
+            <!-- Right Visual Showcase Canvas (7 cols) — Warm Orange Field -->
+            <div class="lg:col-span-7 bg-amber p-6 sm:p-10 lg:p-14 flex items-center justify-center border-t lg:border-t-0 border-ink">
+              <!-- Staggered Ecommerce Storefront & Packaging Specimen -->
+              <div class="w-full max-w-2xl bg-[#F4F0E6] editorial-frame overflow-hidden">
+                <!-- Storefront Header -->
+                <div class="px-5 py-3 border-b border-ink bg-[#EFE9DC] flex items-center justify-between">
+                  <span class="font-display font-bold text-xs uppercase tracking-[0.14em]">COMMON GROUNDS ROASTERS</span>
+                  <div class="flex items-center gap-4 text-[11px] font-medium">
+                    <span>Single Origin</span>
+                    <span>Subscriptions</span>
+                    <span class="px-2 py-0.5 bg-ink text-paper font-mono">BAG (02)</span>
+                  </div>
+                </div>
+
+                <!-- Two-Column Product & Editorial Story Layout -->
+                <div class="grid grid-cols-1 sm:grid-cols-12">
+                  <!-- Left Coffee Ritual Imagery -->
+                  <div class="sm:col-span-6 relative border-b sm:border-b-0 sm:border-r border-ink overflow-hidden bg-[#2C221E]">
+                    <img
+                      src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
+                      alt="Pour-over specialty coffee ritual on warm wooden table for Common Grounds"
+                      class="w-full h-64 sm:h-full object-cover project-photo"
+                      loading="lazy"
+                    />
+                    <div class="absolute bottom-3 left-3 right-3 bg-paper/95 border border-ink px-3 py-2 text-[11px]">
+                      <span class="font-display font-bold uppercase block">Morning Ritual Series</span>
+                      <span class="text-ink/70">Small-batch roasted every Tuesday</span>
+                    </div>
+                  </div>
+
+                  <!-- Right Packaging & Product Detail Card -->
+                  <div class="sm:col-span-6 p-5 sm:p-6 flex flex-col justify-between bg-[#F7F3EA]">
+                    <div>
+                      <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-ink/60 mb-2">
+                        <span>LOT #08 — ETHIOPIA</span>
+                        <span>250G / WHOLE BEAN</span>
+                      </div>
+
+                      <h4 class="font-display font-bold text-xl text-ink mb-1.5">
+                        Yirgacheffe Worka Sakaro
+                      </h4>
+                      <p class="text-xs text-ink/75 leading-relaxed mb-4">
+                        Washed heirloom varietal with bright bergamot aromatics, white peach sweetness and a clean cocoa finish.
+                      </p>
+
+                      <!-- Tasting Notes Badges -->
+                      <div class="flex flex-wrap gap-1.5 mb-5">
+                        <span class="px-2 py-0.5 text-[10px] font-medium border border-ink bg-sage/60">Bergamot</span>
+                        <span class="px-2 py-0.5 text-[10px] font-medium border border-ink bg-amber/40">White Peach</span>
+                        <span class="px-2 py-0.5 text-[10px] font-medium border border-ink bg-paper">Cacao Nib</span>
+                      </div>
+                    </div>
+
+                    <!-- Purchase / Subscription Action Mockup -->
+                    <div class="pt-4 border-t border-ink/20 space-y-2.5">
+                      <div class="flex items-center justify-between text-xs font-medium">
+                        <span>Cadence: Every 2 Weeks</span>
+                        <span class="font-display font-bold text-sm">$22.00</span>
+                      </div>
+                      <div class="w-full py-2 px-3 bg-ink text-paper text-center font-display text-xs uppercase tracking-[0.1em]">
+                        Add Ritual Bag to Order
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         D. ABOUT — Concise, Balanced Swiss 12-Column Grid
+    ====================================================================== -->
+    <section id="about" aria-labelledby="about-heading" class="border-b border-ink">
+      <div class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Column: Section Index & Philosophy Statement (6 cols) -->
+        <div class="lg:col-span-6 px-5 sm:px-8 lg:px-12 py-14 sm:py-20 lg:border-r border-ink flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-display uppercase tracking-[0.14em] text-ink/60 font-semibold block mb-4">
+              About &amp; Practice
+            </span>
+            <h2 id="about-heading" class="font-display font-bold text-3xl sm:text-5xl leading-[1.08] tracking-[-0.03em] text-ink mb-6">
+              Good ideas deserve good execution.
+            </h2>
+            <p class="text-lg sm:text-xl leading-relaxed text-ink/85 max-w-xl">
+              I believe good digital work starts with understanding the problem. The design should be clear, the experience should feel natural, and the implementation should be built to last.
+            </p>
+          </div>
+
+          <div class="mt-12 pt-6 border-t border-ink/20 flex items-center gap-3 text-xs font-mono uppercase tracking-wider text-ink/70">
+            <span class="w-2.5 h-2.5 bg-sage border border-ink inline-block" aria-hidden="true"></span>
+            <span>Direct collaboration from concept to production code</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Capabilities & Approach Split Grid (6 cols) -->
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-ink border-t lg:border-t-0 border-ink">
+          <!-- Group 1: Capabilities -->
+          <div class="px-5 sm:px-8 lg:px-10 py-12 sm:py-20 flex flex-col justify-between bg-paper">
+            <div>
+              <div class="flex items-center justify-between mb-8 pb-3 border-b border-ink">
+                <h3 class="font-display font-bold text-sm uppercase tracking-[0.12em] text-ink">
+                  Capabilities
+                </h3>
+                <span class="text-xs font-mono text-ink/60">01</span>
+              </div>
+
+              <ul class="space-y-5">
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 bg-cobalt mt-2.5 shrink-0" aria-hidden="true"></span>
+                  <div>
+                    <span class="font-display font-semibold text-lg text-ink block">Web design</span>
+                    <span class="text-sm text-ink/70">Visual systems, editorial hierarchy &amp; interface direction</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 bg-cobalt mt-2.5 shrink-0" aria-hidden="true"></span>
+                  <div>
+                    <span class="font-display font-semibold text-lg text-ink block">Frontend development</span>
+                    <span class="text-sm text-ink/70">Semantic markup, modular CSS &amp; resilient JavaScript</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 bg-cobalt mt-2.5 shrink-0" aria-hidden="true"></span>
+                  <div>
+                    <span class="font-display font-semibold text-lg text-ink block">Responsive interfaces</span>
+                    <span class="text-sm text-ink/70">Fluid layouts calibrated across mobile, tablet &amp; desktop</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Group 2: Approach -->
+          <div class="px-5 sm:px-8 lg:px-10 py-12 sm:py-20 flex flex-col justify-between bg-sage/35">
+            <div>
+              <div class="flex items-center justify-between mb-8 pb-3 border-b border-ink">
+                <h3 class="font-display font-bold text-sm uppercase tracking-[0.12em] text-ink">
+                  Approach
+                </h3>
+                <span class="text-xs font-mono text-ink/60">02</span>
+              </div>
+
+              <ul class="space-y-5">
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 bg-ink mt-2.5 shrink-0" aria-hidden="true"></span>
+                  <div>
+                    <span class="font-display font-semibold text-lg text-ink block">Purposeful design</span>
+                    <span class="text-sm text-ink/70">Every layout decision serves clarity and brand intent</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 bg-ink mt-2.5 shrink-0" aria-hidden="true"></span>
+                  <div>
+                    <span class="font-display font-semibold text-lg text-ink block">Clean implementation</span>
+                    <span class="text-sm text-ink/70">Fast-loading, accessible &amp; maintainable architecture</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 bg-ink mt-2.5 shrink-0" aria-hidden="true"></span>
+                  <div>
+                    <span class="font-display font-semibold text-lg text-ink block">Attention to detail</span>
+                    <span class="text-sm text-ink/70">Typography, rhythm, states and edge cases refined</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         E. CONTACT — Editorial Closing Block with Clear Email Placeholder
+    ====================================================================== -->
+    <section id="contact" aria-labelledby="contact-heading" class="bg-ink text-paper">
+      <div class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Primary Callout (7 cols) -->
+        <div class="lg:col-span-7 px-5 sm:px-8 lg:px-12 py-16 sm:py-24 lg:border-r border-paper/20">
+          <div class="inline-flex items-center gap-2 px-3 py-1 border border-paper/30 text-xs font-mono uppercase tracking-[0.14em] text-sage mb-6">
+            <span class="w-2 h-2 bg-amber inline-block" aria-hidden="true"></span>
+            <span>New Inquiries &amp; Collaborations</span>
+          </div>
+
+          <h2 id="contact-heading" class="font-display font-bold text-4xl sm:text-6xl leading-[1.04] tracking-[-0.03em] text-paper mb-6">
+            Let's make it happen.
+          </h2>
+
+          <p class="text-lg sm:text-xl leading-relaxed text-paper/80 max-w-xl">
+            Have an idea, a project or a problem worth solving? I'd love to hear about it.
+          </p>
+        </div>
+
+        <!-- Right Direct Email Action Block (5 cols) -->
+        <div class="lg:col-span-5 px-5 sm:px-8 lg:px-12 py-12 sm:py-24 border-t lg:border-t-0 border-paper/20 flex flex-col justify-center bg-[#1E201D]">
+          <span class="text-xs font-mono uppercase tracking-[0.14em] text-paper/60 block mb-3">
+            Direct Email Contact
+          </span>
+
+          <!-- Clearly Identifiable Placeholder Email Link -->
+          <a
+            href="mailto:email@placeholder.example?subject=Project%20Inquiry%20%E2%80%94%20Kishor%20Karthik"
+            class="group inline-flex items-center justify-between gap-4 border border-paper bg-paper text-ink px-5 py-4 hover:bg-amber hover:border-amber transition-colors"
+          >
+            <span class="font-display font-bold text-base sm:text-lg tracking-tight break-all">
+              [email@placeholder.example]
+            </span>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+          </a>
+
+          <!-- Utility Copy Button & Honest Placeholder Note -->
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <button
+              id="copy-email-btn"
+              type="button"
+              data-email="email@placeholder.example"
+              class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-paper/80 hover:text-amber transition-colors py-1"
+            >
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span id="copy-email-label">Copy placeholder address</span>
+            </button>
+
+            <span class="text-[11px] font-mono text-paper/50">
+              * Placeholder address — replace with live email
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       F. FOOTER — Minimal 3-Part Horizontal Bar
+  ====================================================================== -->
+  <footer class="bg-paper text-ink border-t border-ink">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="font-display font-semibold tracking-tight">
+        Kishor Karthik © 2026
+      </div>
+
+      <div class="text-ink/70">
+        Independent design &amp; development
+      </div>
+
+      <button
+        id="back-to-top-btn"
+        type="button"
+        class="inline-flex items-center gap-2 font-display font-semibold uppercase tracking-[0.08em] text-xs text-ink hover:text-cobalt transition-colors py-1"
+      >
+        <span>Back to top</span>
+        <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       INTERACTIVE CASE STUDY DRAWER MODAL (For Selected Work Links)
+  ====================================================================== -->
+  <div
+    id="case-study-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    class="fixed inset-0 z-50 invisible opacity-0 bg-ink/70 backdrop-blur-[2px] flex justify-end"
+  >
+    <!-- Backdrop click area -->
+    <div id="drawer-backdrop" class="flex-1 cursor-pointer" aria-hidden="true"></div>
+
+    <!-- Slide-over Swiss Grid Case Study Panel -->
+    <div
+      id="case-study-panel"
+      class="w-full max-w-2xl bg-paper text-ink border-l border-ink h-full overflow-y-auto translate-x-full flex flex-col justify-between"
+    >
+      <div>
+        <!-- Drawer Top Bar -->
+        <div class="sticky top-0 z-10 bg-paper border-b border-ink px-6 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span id="drawer-index" class="font-display font-bold text-xs uppercase tracking-[0.14em] px-2.5 py-1 border border-ink bg-sage">
+              Project 01
+            </span>
+            <span id="drawer-category" class="text-xs uppercase tracking-wider text-ink/70 font-medium">
+              Category
+            </span>
+          </div>
+          <button
+            id="close-drawer-btn"
+            type="button"
+            aria-label="Close case study preview"
+            class="p-2 border border-ink hover:bg-ink hover:text-paper transition-colors"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div class="p-6 sm:p-10 space-y-8">
+          <div>
+            <h3 id="drawer-title" class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.03em] text-ink mb-4">
+              Project Title
+            </h3>
+            <p id="drawer-summary" class="text-base sm:text-lg leading-relaxed text-ink/85">
+              Project description goes here.
+            </p>
+          </div>
+
+          <!-- Visual Banner Inside Drawer -->
+          <div id="drawer-banner" class="border border-ink p-6 sm:p-8 bg-sage">
+            <span class="text-[11px] font-mono uppercase tracking-wider block mb-2 text-ink/70">Art Direction &amp; System Architecture</span>
+            <p id="drawer-art-direction" class="font-display font-medium text-lg sm:text-xl leading-snug text-ink">
+              Editorial direction note.
+            </p>
+          </div>
+
+          <!-- Two-Column Specs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 border border-ink divide-y sm:divide-y-0 sm:divide-x divide-ink">
+            <div class="p-5">
+              <h4 class="font-display font-bold text-xs uppercase tracking-[0.12em] mb-3 text-ink/60">
+                Key Deliverables
+              </h4>
+              <ul id="drawer-deliverables" class="space-y-2 text-sm text-ink">
+                <!-- Populated dynamically -->
+              </ul>
+            </div>
+            <div class="p-5">
+              <h4 class="font-display font-bold text-xs uppercase tracking-[0.12em] mb-3 text-ink/60">
+                Design Decisions
+              </h4>
+              <ul id="drawer-highlights" class="space-y-2 text-sm text-ink">
+                <!-- Populated dynamically -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- Palette Swatches -->
+          <div>
+            <h4 class="font-display font-bold text-xs uppercase tracking-[0.12em] mb-3 text-ink/60">
+              Project Identity Palette
+            </h4>
+            <div id="drawer-swatches" class="grid grid-cols-3 gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer CTA -->
+      <div class="border-t border-ink px-6 sm:px-10 py-5 bg-paper flex flex-wrap items-center justify-between gap-4">
+        <span class="text-xs font-mono text-ink/65">Interested in a similar engagement?</span>
+        <a
+          href="#contact"
+          id="drawer-contact-cta"
+          class="btn-ink px-5 py-2.5 text-xs font-display font-semibold uppercase tracking-[0.1em] inline-flex items-center gap-2"
+        >
+          <span>Start a Conversation</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VANILLA JAVASCRIPT — Navigation, Case Studies & Clipboard Utility
+  ====================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize Lucide icons
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      // 1. Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu(forceClose = false) {
+        const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        const nextState = forceClose ? false : !isExpanded;
+
+        mobileMenuBtn.setAttribute('aria-expanded', String(nextState));
+        mobileNavDrawer.classList.toggle('hidden', !nextState);
+        menuIconOpen.classList.toggle('hidden', nextState);
+        menuIconClose.classList.toggle('hidden', !nextState);
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      }
+
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      // 2. Smooth Back to Top
+      const backToTopBtn = document.getElementById('back-to-top-btn');
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // 3. Copy Email Placeholder Utility (using execCommand fallback for iframe safety)
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const copyEmailLabel = document.getElementById('copy-email-label');
+
+      if (copyEmailBtn && copyEmailLabel) {
+        copyEmailBtn.addEventListener('click', () => {
+          const email = copyEmailBtn.getAttribute('data-email');
+          const tempInput = document.createElement('textarea');
+          tempInput.value = email;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'absolute';
+          tempInput.style.left = '-9999px';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+
+          try {
+            document.execCommand('copy');
+            const originalText = copyEmailLabel.textContent;
+            copyEmailLabel.textContent = 'Copied placeholder to clipboard';
+            setTimeout(() => {
+              copyEmailLabel.textContent = originalText;
+            }, 2400);
+          } catch (err) {
+            copyEmailLabel.textContent = 'Select link above to copy';
+          } finally {
+            document.body.removeChild(tempInput);
+          }
+        });
+      }
+
+      // 4. Case Study Drawer Data & Interactions
+      const projectsData = {
+        atelier: {
+          index: 'Project 01',
+          category: 'Architecture & Interiors',
+          title: 'Atelier',
+          summary:
+            'A premium digital presence for an independent architecture and interior design practice. Designed as an unhurried digital monograph where spatial photography, material notes, and typographic proportion take centre stage.',
+          artDirection:
+            'Warm natural stone tones paired with muted sage framing, generous margins, and restrained serif/grotesk pairings that let architectural photography breathe.',
+          bannerBg: '#DCE5CF',
+          bannerTextDark: true,
+          deliverables: [
+            'Editorial web design & visual direction',
+            'Interactive project index & spatial monographs',
+            'Responsive frontend architecture',
+            'Custom image gallery pacing & transitions',
+          ],
+          highlights: [
+            'Asymmetric grid inspired by Swiss architectural monographs',
+            'Zero visual clutter—navigation recedes while viewing built works',
+            'Optimised lazy-loaded high-resolution photography',
+          ],
+          swatches: [
+            { name: 'Warm Stone', hex: '#F4F0E6', darkText: true },
+            { name: 'Muted Sage', hex: '#DCE5CF', darkText: true },
+            { name: 'Charcoal Ink', hex: '#191A18', darkText: false },
+          ],
+        },
+        metric: {
+          index: 'Project 02',
+          category: 'SaaS & Technology',
+          title: 'Metric',
+          summary:
+            'A digital experience for a modern analytics platform that helps businesses understand their data. Built to communicate technical precision and clarity without falling back on generic SaaS clichés.',
+          artDirection:
+            'High-contrast dark interface surfaces anchored by electric cobalt accents, sharp hairline tables, and live SVG telemetry visualisations.',
+          bannerBg: '#3159D9',
+          bannerTextDark: false,
+          deliverables: [
+            'Product positioning & web experience',
+            'Interactive dashboard UI component system',
+            'Custom SVG data visualisation patterns',
+            'Accessible, keyboard-navigable frontend build',
+          ],
+          highlights: [
+            'High-legibility tabular numerals for real-time KPIs',
+            'Crisp dark-mode contrast calibrated for extended sessions',
+            'Structured modular grid separating narrative from product proof',
+          ],
+          swatches: [
+            { name: 'Cobalt Signal', hex: '#3159D9', darkText: false },
+            { name: 'Obsidian UI', hex: '#131413', darkText: false },
+            { name: 'Warm Paper', hex: '#F4F0E6', darkText: true },
+          ],
+        },
+        commongrounds: {
+          index: 'Project 03',
+          category: 'Brand & Ecommerce',
+          title: 'Common Grounds',
+          summary:
+            'An ecommerce experience for a specialty coffee brand focused on quality, everyday rituals and community. Combines editorial origin storytelling with a frictionless tasting-note and subscription storefront.',
+          artDirection:
+            'Sun-warmed amber and earthy cream surfaces paired with tactile packaging labels, origin lot metadata, and inviting pour-over photography.',
+          bannerBg: '#E9A13B',
+          bannerTextDark: true,
+          deliverables: [
+            'Brand-led ecommerce storefront design',
+            'Tactile product & tasting-note card system',
+            'Recurring ritual subscription selector UX',
+            'Responsive mobile-first checkout flow',
+          ],
+          highlights: [
+            'Packaging-inspired spec sheets for every single-origin roast',
+            'Balanced editorial storytelling alongside direct purchase actions',
+            'Warm, tactile palette distinct from sterile ecommerce templates',
+          ],
+          swatches: [
+            { name: 'Warm Amber', hex: '#E9A13B', darkText: true },
+            { name: 'Roastery Cream', hex: '#F4F0E6', darkText: true },
+            { name: 'Espresso Ink', hex: '#191A18', darkText: false },
+          ],
+        },
+      };
+
+      const drawer = document.getElementById('case-study-drawer');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const closeDrawerBtn = document.getElementById('close-drawer-btn');
+      const drawerContactCta = document.getElementById('drawer-contact-cta');
+      const openCaseStudyBtns = document.querySelectorAll('.open-case-study');
+
+      const drawerIndex = document.getElementById('drawer-index');
+      const drawerCategory = document.getElementById('drawer-category');
+      const drawerTitle = document.getElementById('drawer-title');
+      const drawerSummary = document.getElementById('drawer-summary');
+      const drawerBanner = document.getElementById('drawer-banner');
+      const drawerArtDirection = document.getElementById('drawer-art-direction');
+      const drawerDeliverables = document.getElementById('drawer-deliverables');
+      const drawerHighlights = document.getElementById('drawer-highlights');
+      const drawerSwatches = document.getElementById('drawer-swatches');
+
+      let lastFocusedElement = null;
+
+      function openCaseStudy(projectKey) {
+        const data = projectsData[projectKey];
+        if (!data) return;
+
+        lastFocusedElement = document.activeElement;
+
+        drawerIndex.textContent = data.index;
+        drawerCategory.textContent = data.category;
+        drawerTitle.textContent = data.title;
+        drawerSummary.textContent = data.summary;
+        drawerArtDirection.textContent = data.artDirection;
+
+        // Style banner accent
+        drawerBanner.style.backgroundColor = data.bannerBg;
+        drawerBanner.style.color = data.bannerTextDark ? '#191A18' : '#FFFFFF';
+        drawerArtDirection.style.color = data.bannerTextDark ? '#191A18' : '#FFFFFF';
+
+        // Populate lists
+        drawerDeliverables.innerHTML = data.deliverables
+          .map((item) => `<li class="flex items-start gap-2"><span class="font-mono text-xs mt-0.5">—</span><span>${item}</span></li>`)
+          .join('');
+
+        drawerHighlights.innerHTML = data.highlights
+          .map((item) => `<li class="flex items-start gap-2"><span class="font-mono text-xs mt-0.5">+</span><span>${item}</span></li>`)
+          .join('');
+
+        // Populate swatches
+        drawerSwatches.innerHTML = data.swatches
+          .map(
+            (swatch) => `
+            <div class="border border-ink p-3" style="background-color: ${swatch.hex}; color: ${swatch.darkText ? '#191A18' : '#F4F0E6'};">
+              <span class="block font-display font-semibold text-xs">${swatch.name}</span>
+              <span class="block font-mono text-[11px] opacity-80 mt-1">${swatch.hex}</span>
+            </div>
+          `
+          )
+          .join('');
+
+        drawer.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        closeDrawerBtn.focus();
+      }
+
+      function closeCaseStudy() {
+        drawer.classList.remove('is-open');
+        document.body.style.overflow = '';
+        if (lastFocusedElement) {
+          lastFocusedElement.focus();
+        }
+      }
+
+      openCaseStudyBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-project');
+          openCaseStudy(key);
+        });
+      });
+
+      if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeCaseStudy);
+      if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeCaseStudy);
+      if (drawerContactCta) drawerContactCta.addEventListener('click', closeCaseStudy);
+
+      // Escape key support for modal & mobile menu
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (drawer.classList.contains('is-open')) {
+            closeCaseStudy();
+          }
+          if (mobileMenuBtn && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+            toggleMobileMenu(true);
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
