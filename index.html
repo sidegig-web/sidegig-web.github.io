@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kishor Karthik — Web Developer Portfolio</title>
+
+  <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            flame: {
+              DEFAULT: '#FF4D00',
+              hover: '#E24400',
+              burnt: '#CC3D00',
+              warm: '#FFF8F4',
+              tint: '#FFF3ED',
+              border: '#FFD4C2',
+            },
+            ink: {
+              DEFAULT: '#14110F',
+              muted: '#52525B',
+              subtle: '#71717A',
+            },
+            surface: {
+              canvas: '#FFF8F4',
+              card: '#FFFFFF',
+              line: '#E4E4E7',
+            },
+          },
+          boxShadow: {
+            architectural: '0 1px 2px rgba(20, 17, 15, 0.05), 0 10px 26px -4px rgba(20, 17, 15, 0.08)',
+            heroCard: '0 22px 48px -12px rgba(20, 17, 15, 0.28)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle architectural hairline grid for the orange hero & orange bands */
+    .hero-architectural-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Subtle warm hairline grid for light #FFF8F4 canvas sections */
+    .light-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(204, 61, 0, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(204, 61, 0, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Smooth accordion panel transition */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.24s ease-out;
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-flame text-white font-sans antialiased selection:bg-ink selection:text-flame overflow-x-hidden">
+
+  <!-- Toast Notification Banner -->
+  <div
+    id="toast-container"
+    class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none max-w-sm"
+    aria-live="polite"
+  ></div>
+
+  <!-- ===================================================================== -->
+  <!-- 01. STICKY NAVIGATION                                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-flame-burnt/95 backdrop-blur-md border-b border-white/15 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-8 h-8 rounded-lg bg-ink text-flame font-mono font-semibold text-xs flex items-center justify-center shadow-xs group-hover:bg-white group-hover:text-ink transition-colors">
+          KK
+        </span>
+        <span class="text-base font-bold tracking-tight text-white">
+          Kishor Karthik
+        </span>
+      </a>
+
+      <!-- Center Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-white/90" aria-label="Primary Navigation">
+        <a href="#work" class="hover:text-white transition-colors">Work</a>
+        <a href="#services" class="hover:text-white transition-colors">Services</a>
+        <a href="#process" class="hover:text-white transition-colors">Process</a>
+        <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Right Action -->
+      <div class="flex items-center gap-2.5">
+        <a
+          href="#contact"
+          class="px-4 py-2.5 rounded-lg bg-ink hover:bg-white text-white hover:text-ink text-xs sm:text-sm font-semibold transition-colors shadow-xs"
+        >
+          Start a Project
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 02. FULL-ORANGE HERO SECTION (#FF4D00)                                -->
+  <!-- ===================================================================== -->
+  <section id="top" class="relative bg-flame text-white border-b border-flame-burnt overflow-hidden">
+    <!-- Architectural Hairline Grid Overlay -->
+    <div class="absolute inset-0 hero-architectural-grid pointer-events-none" aria-hidden="true"></div>
+    <!-- Subtle Top/Bottom Architectural Framing Lines -->
+    <div class="absolute inset-x-0 top-0 h-px bg-white/25 pointer-events-none" aria-hidden="true"></div>
+    <div class="absolute inset-x-0 bottom-0 h-px bg-ink/20 pointer-events-none" aria-hidden="true"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column: Positioning, Value Copy & Dual CTAs -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Status Badge -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md bg-ink text-white border border-white/15 font-mono text-[11px] uppercase tracking-wider shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>[ AVAILABLE FOR NEW PROJECTS ]</span>
+          </div>
+
+          <!-- Main Headline -->
+          <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.03em] leading-[1.08] text-white">
+            Fast, clear websites that convert visitors into clients
+          </h1>
+
+          <!-- Approachable Business Value Copy -->
+          <p class="text-base sm:text-lg text-flame-warm/95 leading-relaxed max-w-2xl font-normal">
+            I&apos;m <strong class="font-semibold text-white">Kishor Karthik</strong> — a web developer helping business owners launch fast, trustworthy websites with clear messaging, mobile-first design, and zero technical jargon.
+          </p>
+
+          <!-- Dual CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-ink hover:bg-zinc-900 text-white text-sm font-semibold transition-all shadow-md"
+            >
+              <span>Book a Free Call</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-flame"></i>
+            </a>
+            <a
+              href="#work"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-flame-warm hover:bg-white text-ink text-sm font-semibold transition-all shadow-xs"
+            >
+              <span>Explore Work</span>
+            </a>
+          </div>
+
+          <!-- Compact Architectural Trust Strip -->
+          <div class="pt-4 border-t border-white/25 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-flame-warm">
+            <span class="inline-flex items-center gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-white shrink-0"></i>
+              <span>Direct 1-on-1 collaboration</span>
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-white shrink-0"></i>
+              <span>Fast turnaround &amp; mobile polish</span>
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-white shrink-0"></i>
+              <span>Transparent scope &amp; pricing</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Quick Scope Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-xl bg-white text-ink border border-ink/15 shadow-heroCard overflow-hidden">
+            <!-- Card Top Bar -->
+            <div class="px-5 py-4 bg-flame-warm border-b border-surface-line flex items-center justify-between gap-2">
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-flame-burnt font-semibold">
+                  Quick Scope Card
+                </div>
+                <div class="text-sm font-bold text-ink mt-0.5">
+                  Preview timeline &amp; deliverables
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-flame-tint border border-flame-border font-mono text-[11px] text-flame-burnt font-medium">
+                Kishor Karthik
+              </span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+              <!-- Toggle Tabs: Business Website | Landing Page | Online Store -->
+              <div
+                id="estimator-tabs"
+                role="tablist"
+                aria-label="Project Type Quick Scope"
+                class="grid grid-cols-3 gap-1.5 p-1 rounded-lg bg-flame-warm border border-surface-line"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-scope="business"
+                  class="estimator-tab py-2 px-2 rounded-md text-xs font-semibold transition-all bg-ink text-white shadow-2xs"
+                >
+                  Business Website
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-scope="landing"
+                  class="estimator-tab py-2 px-2 rounded-md text-xs font-medium transition-all text-ink-muted hover:text-ink"
+                >
+                  Landing Page
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-scope="store"
+                  class="estimator-tab py-2 px-2 rounded-md text-xs font-medium transition-all text-ink-muted hover:text-ink"
+                >
+                  Online Store
+                </button>
+              </div>
+
+              <!-- Dynamic Quick Scope Summary -->
+              <div id="estimator-output" class="space-y-4">
+                <!-- Populated dynamically via JS from SITE_DATA.estimatorScopes -->
+              </div>
+
+              <!-- Action Button inside Quick Scope Card -->
+              <div class="pt-2 border-t border-surface-line flex items-center justify-between gap-3">
+                <a
+                  id="estimator-cta-link"
+                  href="#contact"
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-flame hover:bg-flame-hover text-white text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <span>Request This Scope</span>
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 03. SELECTED CLIENT WORK (WARM SURFACE BAND + CASE STUDY MODAL)       -->
+  <!-- ===================================================================== -->
+  <section id="work" class="py-20 sm:py-24 bg-flame-warm text-ink border-b border-surface-line">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+      <!-- Section Heading -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-flame-burnt font-semibold">
+            Selected Client Work
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-[-0.025em] text-ink mt-1.5">
+            Built to earn trust and drive action
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-ink-muted max-w-md">
+          Click any project to read the full case study—the business challenge, what was built, and the measured outcome.
+        </p>
+      </div>
+
+      <!-- 3-Card Client Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS from SITE_DATA.projects -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 04. CORE SERVICES (FULL-ORANGE BAND #FF4D00)                          -->
+  <!-- ===================================================================== -->
+  <section id="services" class="relative py-20 sm:py-24 bg-flame text-white border-b border-flame-burnt overflow-hidden">
+    <div class="absolute inset-0 hero-architectural-grid pointer-events-none" aria-hidden="true"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
+
+      <!-- Section Heading -->
+      <div class="max-w-2xl mb-12">
+        <span class="inline-block px-3 py-1 rounded bg-ink text-white font-mono text-xs uppercase tracking-wider font-semibold">
+          Core Services
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-[-0.025em] text-white mt-3">
+          Plain-language web solutions for growing businesses
+        </h2>
+        <p class="text-sm sm:text-base text-flame-warm mt-2.5">
+          Practical websites focused on clarity, mobile usability, and turning visitors into paying customers.
+        </p>
+      </div>
+
+      <!-- 3 Service Cards -->
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 text-ink">
+        <!-- Populated dynamically via JS from SITE_DATA.services -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 05. SIMPLE 3-STEP PROCESS (WARM SURFACE BAND WITH GRID)               -->
+  <!-- ===================================================================== -->
+  <section id="process" class="py-20 sm:py-24 bg-flame-warm text-ink light-grid-pattern border-b border-surface-line">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+      <!-- Section Heading -->
+      <div class="max-w-2xl mb-12">
+        <span class="font-mono text-xs uppercase tracking-wider text-flame-burnt font-semibold">
+          Simple 3-Step Process
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-[-0.025em] text-ink mt-1.5">
+          A calm, predictable path from idea to launch
+        </h2>
+      </div>
+
+      <!-- 3 Process Steps -->
+      <div id="process-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS from SITE_DATA.processSteps -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 06. CLIENT TESTIMONIALS & EXPANDABLE FAQ ACCORDION (ORANGE BAND)      -->
+  <!-- ===================================================================== -->
+  <section id="faq" class="relative py-20 sm:py-24 bg-flame text-white border-b border-flame-burnt overflow-hidden">
+    <div class="absolute inset-0 hero-architectural-grid pointer-events-none" aria-hidden="true"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+        <!-- Left 5 Columns: 2 Concise Client Testimonials -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded bg-ink text-white font-mono text-xs uppercase tracking-wider font-semibold">
+              Client Testimonials
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-white mt-3">
+              Trusted by business owners
+            </h2>
+          </div>
+
+          <div id="testimonials-list" class="space-y-4 text-ink">
+            <!-- Populated dynamically via JS from SITE_DATA.testimonials -->
+          </div>
+        </div>
+
+        <!-- Right 7 Columns: 3-Item Expandable FAQ Accordion -->
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded bg-flame-burnt text-white font-mono text-xs uppercase tracking-wider font-semibold border border-white/20">
+              Common Questions
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-white mt-3">
+              Frequently asked questions
+            </h2>
+          </div>
+
+          <div id="faq-accordion" class="rounded-xl border border-ink/15 bg-white text-ink divide-y divide-surface-line overflow-hidden shadow-heroCard">
+            <!-- Populated dynamically via JS from SITE_DATA.faqs -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 07. DIRECT CONTACT FORM & COPY-EMAIL FOOTER (WARM BAND + ORANGE ACCENT) -->
+  <!-- ===================================================================== -->
+  <section id="contact" class="py-20 sm:py-24 bg-flame-warm text-ink">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="rounded-2xl bg-white border border-surface-line shadow-architectural overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+
+          <!-- Left Info Column (Flame Orange + Deep Burnt & Charcoal Accents) -->
+          <div class="lg:col-span-5 p-7 sm:p-10 bg-flame text-white flex flex-col justify-between gap-8 border-b lg:border-b-0 lg:border-r border-flame-burnt">
+            <div class="space-y-4">
+              <span class="inline-block px-3 py-1 rounded bg-ink text-white font-mono text-[11px] uppercase tracking-wider font-semibold">
+                Start a Conversation
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] leading-tight">
+                Ready to upgrade your website?
+              </h2>
+              <p class="text-sm text-flame-warm leading-relaxed">
+                Share a few details about your business and goals. Kishor Karthik replies within one business day with a clear plan and honest next steps.
+              </p>
+            </div>
+
+            <div class="space-y-4 pt-5 border-t border-white/25">
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-flame-warm/90">Direct Email</div>
+                <div class="flex flex-wrap items-center gap-3 mt-1.5">
+                  <span id="direct-email-text" class="text-sm font-bold text-white"></span>
+                  <button
+                    type="button"
+                    id="copy-email-btn"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-ink hover:bg-zinc-900 text-white font-mono text-xs transition-colors shadow-2xs"
+                  >
+                    <i data-lucide="copy" class="w-3.5 h-3.5 text-flame"></i>
+                    <span>Copy Email</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 text-xs text-flame-warm">
+                <i data-lucide="clock" class="w-4 h-4 text-white shrink-0"></i>
+                <span>Typical response time: under 24 hours</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form Column -->
+          <div class="lg:col-span-7 p-7 sm:p-10">
+            <form id="contact-form" class="space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="client-name" class="block text-xs font-semibold text-ink mb-1.5">
+                    Your Name *
+                  </label>
+                  <input
+                    id="client-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Priya Nair"
+                    class="w-full px-4 py-3 rounded-lg bg-flame-warm border border-surface-line focus:border-flame focus:bg-white text-sm text-ink placeholder:text-ink-subtle focus:outline-none transition-colors"
+                  />
+                </div>
+                <div>
+                  <label for="client-email" class="block text-xs font-semibold text-ink mb-1.5">
+                    Work Email *
+                  </label>
+                  <input
+                    id="client-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="priya@company.com"
+                    class="w-full px-4 py-3 rounded-lg bg-flame-warm border border-surface-line focus:border-flame focus:bg-white text-sm text-ink placeholder:text-ink-subtle focus:outline-none transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="project-type" class="block text-xs font-semibold text-ink mb-1.5">
+                  What are you looking to build?
+                </label>
+                <select
+                  id="project-type"
+                  name="projectType"
+                  class="w-full px-4 py-3 rounded-lg bg-flame-warm border border-surface-line focus:border-flame focus:bg-white text-sm text-ink focus:outline-none transition-colors"
+                >
+                  <option value="Business Website">Business Website</option>
+                  <option value="Landing Page">High-Converting Landing Page</option>
+                  <option value="Online Store">Online Store / Web App</option>
+                  <option value="Website Redesign">Website Redesign &amp; Speed Upgrade</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="project-brief" class="block text-xs font-semibold text-ink mb-1.5">
+                  Project Details &amp; Goals *
+                </label>
+                <textarea
+                  id="project-brief"
+                  name="brief"
+                  rows="4"
+                  required
+                  placeholder="Tell me a little about your business, your ideal timeline, and what success looks like for this site..."
+                  class="w-full px-4 py-3 rounded-lg bg-flame-warm border border-surface-line focus:border-flame focus:bg-white text-sm text-ink placeholder:text-ink-subtle focus:outline-none transition-colors resize-none"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                <span class="text-xs text-ink-subtle">
+                  No pressure or sales scripts—just practical advice.
+                </span>
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-flame hover:bg-flame-hover text-white text-sm font-semibold transition-colors shadow-xs shrink-0"
+                >
+                  <span>Send Inquiry</span>
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </form>
+
+            <!-- Instant Confirmation State (Hidden until submitted) -->
+            <div
+              id="contact-confirmation"
+              class="hidden rounded-xl bg-flame-tint border border-flame-border p-6 space-y-4"
+            >
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-flame text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-ink">Inquiry received — thank you!</h3>
+                  <p id="confirmation-summary" class="text-sm text-ink-muted mt-1 leading-relaxed"></p>
+                </div>
+              </div>
+              <button
+                type="button"
+                id="send-another-btn"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white border border-surface-line hover:border-ink text-xs font-semibold text-ink transition-colors"
+              >
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Send Another Message</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Minimal Architectural Footer -->
+      <footer class="mt-12 pt-8 border-t border-surface-line flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-muted">
+        <div>
+          &copy; <span id="footer-year"></span> <strong class="font-semibold text-ink">Kishor Karthik</strong>. All rights reserved.
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="#top" class="hover:text-flame-burnt transition-colors">Top</a>
+          <a href="#work" class="hover:text-flame-burnt transition-colors">Work</a>
+          <a href="#services" class="hover:text-flame-burnt transition-colors">Services</a>
+          <a href="#process" class="hover:text-flame-burnt transition-colors">Process</a>
+          <a href="#faq" class="hover:text-flame-burnt transition-colors">FAQ</a>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CASE STUDY MODAL (CHALLENGE, SOLUTION & OUTCOME)                      -->
+  <!-- ===================================================================== -->
+  <div
+    id="case-study-modal"
+    class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-ink/65 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-project-title"
+  >
+    <div
+      id="case-study-dialog"
+      class="w-full max-w-2xl rounded-2xl bg-white text-ink border border-surface-line shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+    >
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-flame-warm border-b border-surface-line flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-category-badge" class="px-2.5 py-1 rounded bg-flame-tint border border-flame-border font-mono text-[11px] font-semibold text-flame-burnt uppercase"></span>
+          <span id="modal-client-name" class="text-xs font-medium text-ink-muted"></span>
+        </div>
+        <button
+          type="button"
+          id="close-modal-btn"
+          aria-label="Close case study modal"
+          class="w-8 h-8 rounded-lg border border-surface-line bg-white hover:bg-flame-warm flex items-center justify-center text-ink-muted hover:text-ink transition-colors"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-6">
+        <div>
+          <h3 id="modal-project-title" class="text-2xl font-extrabold tracking-tight text-ink"></h3>
+          <p id="modal-project-summary" class="text-sm sm:text-base text-ink-muted mt-1.5 leading-relaxed"></p>
+        </div>
+
+        <!-- Outcome Highlight Banner -->
+        <div class="rounded-xl bg-flame-tint border border-flame-border p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-flame-burnt font-semibold">Measured Outcome</div>
+            <div id="modal-outcome-metric" class="text-lg font-extrabold text-ink mt-0.5"></div>
+          </div>
+          <div id="modal-deliverables" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Challenge & Solution Blocks -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-flame-warm border border-surface-line p-5">
+            <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-wider font-semibold text-ink mb-2">
+              <span class="w-2 h-2 rounded-full bg-zinc-400"></span>
+              <span>The Challenge</span>
+            </div>
+            <p id="modal-challenge" class="text-sm text-ink-muted leading-relaxed"></p>
+          </div>
+
+          <div class="rounded-xl bg-flame-warm border border-surface-line p-5">
+            <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-wider font-semibold text-flame-burnt mb-2">
+              <span class="w-2 h-2 rounded-full bg-flame"></span>
+              <span>The Solution</span>
+            </div>
+            <p id="modal-solution" class="text-sm text-ink-muted leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 bg-flame-warm border-t border-surface-line flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs text-ink-subtle">Want a similar result for your business?</span>
+        <a
+          id="modal-cta-btn"
+          href="#contact"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-flame hover:bg-flame-hover text-white text-xs sm:text-sm font-semibold transition-colors"
+        >
+          <span>Discuss a Similar Project</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CENTRALIZED SITE_DATA & INTERACTIVE LOGIC                             -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Centralized configuration for Kishor Karthik's portfolio.
+     * Edit copy, projects, services, process steps, testimonials, and FAQs here.
+     */
+    const SITE_DATA = {
+      brand: {
+        name: "Kishor Karthik",
+        email: "kishor@kishorkarthik.dev",
+        defaultSelectValue: "Business Website",
+      },
+
+      estimatorScopes: {
+        business: {
+          label: "Business Website",
+          timeline: "2 – 3 Weeks",
+          idealFor: "Service firms, clinics, consultancies & agencies",
+          selectValue: "Business Website",
+          deliverables: [
+            "Custom responsive design tailored to your brand",
+            "Clear service pages & lead capture contact forms",
+            "Mobile speed optimization & basic SEO setup",
+          ],
+        },
+        landing: {
+          label: "Landing Page",
+          timeline: "5 – 7 Days",
+          idealFor: "Product launches, ad campaigns & lead generation",
+          selectValue: "Landing Page",
+          deliverables: [
+            "Focused conversion structure with strong calls-to-action",
+            "Fast-loading hero, social proof & clear FAQ flow",
+            "Form & analytics tracking ready for campaigns",
+          ],
+        },
+        store: {
+          label: "Online Store",
+          timeline: "3 – 4 Weeks",
+          idealFor: "Brands selling physical products, plans & web apps",
+          selectValue: "Online Store",
+          deliverables: [
+            "Clean product catalog, cart & frictionless checkout",
+            "Mobile-friendly product pages & order notifications",
+            "Simple walkthrough so you can manage updates easily",
+          ],
+        },
+      },
+
+      projects: [
+        {
+          id: "careplus-clinic",
+          title: "CarePlus Dental & Wellness",
+          client: "CarePlus Clinic",
+          category: "Service Website",
+          urlBar: "careplusclinic.example",
+          outcome: "+68% Appointment Requests",
+          previewTheme: "clinic",
+          summary: "Streamlined patient appointment booking and clear treatment guides on mobile and desktop.",
+          challenge: "Patients visiting on their phones struggled to find treatment pricing or book an appointment without calling during front-desk hours.",
+          solution: "Designed a calm, trustworthy website with upfront treatment cards, mobile-first layout, and a simple 30-second appointment request flow.",
+          deliverables: ["Responsive UI", "Booking Flow", "Speed Tuning"],
+        },
+        {
+          id: "veloce-roasters",
+          title: "Veloce Specialty Coffee",
+          client: "Veloce Roasters",
+          category: "Online Store",
+          urlBar: "veloceroasters.example",
+          outcome: "2.3x Mobile Checkout Rate",
+          previewTheme: "store",
+          summary: "Modern online storefront built to showcase roast profiles and simplify repeat coffee orders.",
+          challenge: "An outdated storefront felt cluttered on mobile screens, causing shoppers to abandon their carts before finishing checkout.",
+          solution: "Built a clean product showcase with clear roast tasting notes, quick-add actions, and a streamlined mobile purchase experience.",
+          deliverables: ["Storefront UI", "Mobile Checkout", "Product Catalog"],
+        },
+        {
+          id: "urbannest-studios",
+          title: "UrbanNest Interiors",
+          client: "UrbanNest Studio",
+          category: "Landing & Web App",
+          urlBar: "urbanneststudio.example",
+          outcome: "45+ Qualified Leads / Mo",
+          previewTheme: "studio",
+          summary: "Visual project showcase and interactive room quote request flow for residential interior clients.",
+          challenge: "Homeowners wanted to see completed room transformations and estimated timelines before booking a design consultation.",
+          solution: "Created structured room case previews, transparent project phases, and a guided consultation request experience.",
+          deliverables: ["Interactive Quote", "Case Showcase", "Lead Funnel"],
+        },
+      ],
+
+      services: [
+        {
+          icon: "layout",
+          title: "Business Websites",
+          description: "Complete, credible websites designed to explain what you do clearly and turn first-time visitors into inquiries.",
+          points: [
+            "Tailored layout matching your brand identity",
+            "Responsive across phones, tablets & desktops",
+            "Clear contact & quote request pathways",
+          ],
+        },
+        {
+          icon: "mouse-pointer-click",
+          title: "High-Converting Landing Pages",
+          description: "Focused campaign and product pages engineered to keep visitors engaged and guide them to take action.",
+          points: [
+            "Persuasive structure & social proof blocks",
+            "Fast load speeds for paid traffic & launches",
+            "Simple sign-up or inquiry capture",
+          ],
+        },
+        {
+          icon: "shopping-bag",
+          title: "Online Stores & Web Apps",
+          description: "Launch an online store or practical web workflow that makes browsing, ordering, and inquiring effortless for customers.",
+          points: [
+            "Clean product & service browsing on mobile",
+            "Streamlined inquiry, cart & customer flows",
+            "Clear handoff guidance after launch",
+          ],
+        },
+      ],
+
+      processSteps: [
+        {
+          step: "01",
+          title: "Scope & Plan",
+          description: "We clarify your business goals, target customers, pages needed, and timeline so expectations are crystal clear from day one.",
+          note: "Clear plan & scope",
+        },
+        {
+          step: "02",
+          title: "Design & Build",
+          description: "I design and build your website with regular progress updates—giving you real previews you can click through and review.",
+          note: "Live progress previews",
+        },
+        {
+          step: "03",
+          title: "Launch & Support",
+          description: "After thorough mobile and browser checks, we launch smoothly and stay available for refinements and post-launch support.",
+          note: "Smooth launch & care",
+        },
+      ],
+
+      testimonials: [
+        {
+          quote: "Kishor made building our new website effortless. He kept communication clear, met every milestone, and our appointment inquiries went up right after launch.",
+          author: "Ananya Sharma",
+          role: "Founder, CarePlus Clinic",
+        },
+        {
+          quote: "Instead of overwhelming us with technical jargon, Kishor focused on what our customers actually needed. The new store looks sharp and converts far better on mobile.",
+          author: "Rahul Menon",
+          role: "Co-Owner, Veloce Roasters",
+        },
+      ],
+
+      faqs: [
+        {
+          question: "How long does a typical project take and how is pricing structured?",
+          answer: "Landing pages typically take 5–7 days, while business websites and online stores take 2–4 weeks. Pricing is scoped upfront based on your pages and features—with clear milestones and no hidden surprises.",
+        },
+        {
+          question: "Do I need to have all my text, photos, or ideas ready before we start?",
+          answer: "Not at all. During Scope & Plan, we map out what makes sense for your visitors and I help structure your sections so your message is clear and easy to act on.",
+        },
+        {
+          question: "What happens after launch if we need updates or support?",
+          answer: "You receive a smooth launch plus post-launch support for tweaks, new sections, speed checks, and ongoing updates as your business grows.",
+        },
+      ],
+    };
+
+    // =====================================================================
+    // UI HELPERS (TOASTS & CLIPBOARD)
+    // =====================================================================
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+
+      const toast = document.createElement("div");
+      toast.className =
+        "pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-lg bg-ink text-white text-xs sm:text-sm font-medium shadow-lg border border-white/10 transition-all duration-200";
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-flame shrink-0"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(6px)";
+        setTimeout(() => toast.remove(), 220);
+      }, 2500);
+    }
+
+    function copyToClipboard(text, successMsg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      } catch (err) {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+      showToast(successMsg);
+    }
+
+    // =====================================================================
+    // BROWSER-WINDOW MINI UI PREVIEWS FOR CLIENT WORK CARDS
+    // =====================================================================
+    function renderBrowserPreviewMarkup(project) {
+      if (project.previewTheme === "clinic") {
+        return `
+          <div class="rounded-lg bg-white border border-surface-line overflow-hidden shadow-2xs">
+            <div class="px-3 py-2 bg-zinc-100 border-b border-surface-line flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-zinc-300"></span>
+                <span class="w-2 h-2 rounded-full bg-zinc-300"></span>
+                <span class="w-2 h-2 rounded-full bg-zinc-300"></span>
+              </div>
+              <span class="font-mono text-[10px] text-ink-subtle truncate">${project.urlBar}</span>
+            </div>
+            <div class="p-3.5 bg-gradient-to-br from-flame-tint via-white to-white space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-ink">CarePlus Dental</span>
+                <span class="px-2 py-0.5 rounded bg-flame text-white font-mono text-[9px] font-semibold">Book Visit</span>
+              </div>
+              <div class="text-xs font-bold text-ink leading-snug">Gentle dental care with online booking.</div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <div class="p-2 rounded bg-surface-canvas border border-surface-line">
+                  <div class="text-[10px] font-semibold text-ink">Same-Week Slots</div>
+                  <div class="text-[9px] text-ink-subtle">Instant confirmation</div>
+                </div>
+                <div class="p-2 rounded bg-surface-canvas border border-surface-line">
+                  <div class="text-[10px] font-semibold text-ink">Clear Pricing</div>
+                  <div class="text-[9px] text-ink-subtle">No surprise bills</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (project.previewTheme === "store") {
+        return `
+          <div class="rounded-lg bg-white border border-surface-line overflow-hidden shadow-2xs">
+            <div class="px-3 py-2 bg-zinc-100 border-b border-surface-line flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-zinc-300"></span>
+                <span class="w-2 h-2 rounded-full bg-zinc-300"></span>
+                <span class="w-2 h-2 rounded-full bg-zinc-300"></span>
+              </div>
+              <span class="font-mono text-[10px] text-ink-subtle truncate">${project.urlBar}</span>
+            </div>
+            <div class="p-3.5 bg-white space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-ink">VELOCE ROASTERS</span>
+                <span class="font-mono text-[9px] px-2 py-0.5 rounded bg-zinc-100 text-ink font-medium">Bag (2)</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="p-2 rounded-md border border-surface-line bg-surface-canvas">
+                  <div class="h-8 rounded bg-flame/15 flex items-center justify-center font-mono text-[9px] font-semibold text-flame mb-1.5">
+                    ETHIOPIA YIRGA
+                  </div>
+                  <div class="flex items-center justify-between text-[10px] font-bold text-ink">
+                    <span>$18</span>
+                    <span class="text-flame">+ Add</span>
+                  </div>
+                </div>
+                <div class="p-2 rounded-md border border-surface-line bg-surface-canvas">
+                  <div class="h-8 rounded bg-zinc-200/80 flex items-center justify-center font-mono text-[9px] font-semibold text-ink mb-1.5">
+                    HOUSE ESPRESSO
+                  </div>
+                  <div class="flex items-center justify-between text-[10px] font-bold text-ink">
+                    <span>$16</span>
+                    <span class="text-flame">+ Add</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="rounded-lg bg-white border border-surface-line overflow-hidden shadow-2xs">
+          <div class="px-3 py-2 bg-zinc-100 border-b border-surface-line flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-zinc-300"></span>
+              <span class="w-2 h-2 rounded-full bg-zinc-300"></span>
+              <span class="w-2 h-2 rounded-full bg-zinc-300"></span>
+            </div>
+            <span class="font-mono text-[10px] text-ink-subtle truncate">${project.urlBar}</span>
+          </div>
+          <div class="p-3.5 bg-gradient-to-tr from-zinc-50 via-white to-flame-tint/50 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-ink">UrbanNest Studio</span>
+              <span class="font-mono text-[9px] text-flame font-semibold">INTERIORS</span>
+            </div>
+            <div class="rounded-md bg-ink text-white p-2.5 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] font-bold">Modern Living Spaces</div>
+                <div class="text-[9px] text-zinc-300">Turnkey residential design</div>
+              </div>
+              <span class="px-2 py-1 rounded bg-flame text-white font-mono text-[9px] font-semibold">Quote</span>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-ink-muted pt-0.5">
+              <span>18 Completed Homes</span>
+              <span class="font-semibold text-ink">Free Consult →</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =====================================================================
+    // RENDER SECTIONS FROM SITE_DATA
+    // =====================================================================
+    let activeEstimatorScopeKey = "business";
+
+    function renderEstimator(scopeKey) {
+      activeEstimatorScopeKey = scopeKey;
+      const scope = SITE_DATA.estimatorScopes[scopeKey] || SITE_DATA.estimatorScopes.business;
+      const outputEl = document.getElementById("estimator-output");
+      const tabs = document.querySelectorAll(".estimator-tab");
+
+      tabs.forEach((tab) => {
+        const isSelected = tab.dataset.scope === scopeKey;
+        tab.setAttribute("aria-selected", String(isSelected));
+        tab.className = isSelected
+          ? "estimator-tab py-2 px-2 rounded-md text-xs font-semibold transition-all bg-ink text-white shadow-2xs"
+          : "estimator-tab py-2 px-2 rounded-md text-xs font-medium transition-all text-ink-muted hover:text-ink";
+      });
+
+      outputEl.innerHTML = `
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-surface-line">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">Typical Timeline</div>
+            <div class="text-base font-extrabold text-ink mt-0.5">${scope.timeline}</div>
+          </div>
+          <div class="text-right">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">Best Fit</div>
+            <div class="text-xs font-semibold text-ink mt-0.5 max-w-[165px] truncate">${scope.idealFor}</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">Included Deliverables</div>
+          <ul class="space-y-2">
+            ${scope.deliverables
+              .map(
+                (item) => `
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-ink-muted">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-flame shrink-0 mt-0.5"></i>
+                <span>${item}</span>
+              </li>
+            `
+              )
+              .join("")}
+          </ul>
+        </div>
+      `;
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById("projects-grid");
+      if (!grid) return;
+
+      grid.innerHTML = SITE_DATA.projects
+        .map(
+          (project) => `
+        <article class="rounded-xl bg-white border border-surface-line hover:border-flame/60 shadow-architectural flex flex-col justify-between overflow-hidden transition-all group">
+          <div class="p-5 sm:p-6 space-y-4">
+            <!-- Realistic Browser Preview -->
+            ${renderBrowserPreviewMarkup(project)}
+
+            <!-- Category + Outcome Metric -->
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-ink-subtle font-medium">
+                ${project.category}
+              </span>
+              <span class="px-2.5 py-1 rounded bg-flame-tint border border-flame-border font-mono text-[11px] font-semibold text-flame">
+                ${project.outcome}
+              </span>
+            </div>
+
+            <!-- Title & Short Summary -->
+            <div>
+              <h3 class="text-lg font-bold text-ink group-hover:text-flame transition-colors">
+                ${project.title}
+              </h3>
+              <p class="text-sm text-ink-muted mt-1.5 leading-relaxed">
+                ${project.summary}
+              </p>
+            </div>
+          </div>
+
+          <!-- Footer Action to Open Case Study Modal -->
+          <div class="px-5 sm:px-6 py-3.5 bg-surface-canvas border-t border-surface-line flex items-center justify-between">
+            <span class="text-xs font-medium text-ink-muted">${project.client}</span>
+            <button
+              type="button"
+              data-open-case-study="${project.id}"
+              class="open-case-study-btn inline-flex items-center gap-1.5 text-xs font-semibold text-ink hover:text-flame transition-colors"
+            >
+              <span>View Case Study</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+      `
+        )
+        .join("");
+    }
+
+    function renderServices() {
+      const grid = document.getElementById("services-grid");
+      if (!grid) return;
+
+      grid.innerHTML = SITE_DATA.services
+        .map(
+          (service) => `
+        <div class="rounded-xl bg-surface-canvas border border-surface-line hover:border-flame/50 p-6 sm:p-7 flex flex-col justify-between transition-colors">
+          <div>
+            <div class="w-10 h-10 rounded-lg bg-flame-tint border border-flame-border text-flame flex items-center justify-center mb-5">
+              <i data-lucide="${service.icon}" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-ink mb-2">${service.title}</h3>
+            <p class="text-sm text-ink-muted leading-relaxed mb-5">
+              ${service.description}
+            </p>
+          </div>
+
+          <ul class="space-y-2 pt-4 border-t border-surface-line">
+            ${service.points
+              .map(
+                (pt) => `
+              <li class="flex items-start gap-2 text-xs sm:text-sm text-ink">
+                <span class="w-1.5 h-1.5 rounded-full bg-flame mt-1.5 shrink-0"></span>
+                <span>${pt}</span>
+              </li>
+            `
+              )
+              .join("")}
+          </ul>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    function renderProcessSteps() {
+      const grid = document.getElementById("process-grid");
+      if (!grid) return;
+
+      grid.innerHTML = SITE_DATA.processSteps
+        .map(
+          (item) => `
+        <div class="rounded-xl bg-white border border-surface-line p-6 sm:p-7 shadow-architectural flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3 py-1 rounded-md bg-flame text-white font-mono text-xs font-semibold">
+                STEP ${item.step}
+              </span>
+              <span class="font-mono text-[11px] text-ink-subtle">${item.note}</span>
+            </div>
+            <h3 class="text-lg font-bold text-ink mb-2">${item.title}</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">
+              ${item.description}
+            </p>
+          </div>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    function renderTestimonials() {
+      const container = document.getElementById("testimonials-list");
+      if (!container) return;
+
+      container.innerHTML = SITE_DATA.testimonials
+        .map(
+          (t) => `
+        <blockquote class="rounded-xl bg-surface-canvas border border-surface-line p-6 space-y-4">
+          <div class="flex items-center gap-1 text-flame">
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+          </div>
+          <p class="text-sm text-ink leading-relaxed">
+            &ldquo;${t.quote}&rdquo;
+          </p>
+          <footer class="pt-2 border-t border-surface-line">
+            <div class="text-sm font-bold text-ink">${t.author}</div>
+            <div class="font-mono text-[11px] text-ink-subtle">${t.role}</div>
+          </footer>
+        </blockquote>
+      `
+        )
+        .join("");
+    }
+
+    function renderFaqAccordion() {
+      const container = document.getElementById("faq-accordion");
+      if (!container) return;
+
+      container.innerHTML = SITE_DATA.faqs
+        .map(
+          (faq, idx) => `
+        <div class="faq-item" data-open="${idx === 0 ? "true" : "false"}">
+          <button
+            type="button"
+            aria-expanded="${idx === 0 ? "true" : "false"}"
+            class="faq-trigger w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-surface-canvas/70 transition-colors"
+          >
+            <span class="text-sm sm:text-base font-bold text-ink">${faq.question}</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-ink-muted shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <div class="px-5 sm:px-6 pb-5 text-sm text-ink-muted leading-relaxed">
+                ${faq.answer}
+              </div>
+            </div>
+          </div>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    // =====================================================================
+    // CASE STUDY MODAL CONTROLS
+    // =====================================================================
+    function openCaseStudyModal(projectId) {
+      const project = SITE_DATA.projects.find((p) => p.id === projectId);
+      if (!project) return;
+
+      const modal = document.getElementById("case-study-modal");
+      document.getElementById("modal-category-badge").textContent = project.category;
+      document.getElementById("modal-client-name").textContent = project.client;
+      document.getElementById("modal-project-title").textContent = project.title;
+      document.getElementById("modal-project-summary").textContent = project.summary;
+      document.getElementById("modal-outcome-metric").textContent = project.outcome;
+      document.getElementById("modal-challenge").textContent = project.challenge;
+      document.getElementById("modal-solution").textContent = project.solution;
+
+      document.getElementById("modal-deliverables").innerHTML = project.deliverables
+        .map(
+          (tag) => `
+        <span class="px-2.5 py-1 rounded bg-white border border-flame-border font-mono text-[11px] font-medium text-ink">
+          ${tag}
+        </span>
+      `
+        )
+        .join("");
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeCaseStudyModal() {
+      const modal = document.getElementById("case-study-modal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    // =====================================================================
+    // INITIALIZATION & EVENT LISTENERS
+    // =====================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      // Set current year & direct email
+      const yearEl = document.getElementById("footer-year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      const emailTextEl = document.getElementById("direct-email-text");
+      if (emailTextEl) emailTextEl.textContent = SITE_DATA.brand.email;
+
+      // Render dynamic sections
+      renderEstimator(activeEstimatorScopeKey);
+      renderProjects();
+      renderServices();
+      renderProcessSteps();
+      renderTestimonials();
+      renderFaqAccordion();
+
+      if (window.lucide) lucide.createIcons();
+
+      // Estimator tab clicks
+      document.querySelectorAll(".estimator-tab").forEach((tab) => {
+        tab.addEventListener("click", () => renderEstimator(tab.dataset.scope));
+      });
+
+      // Pre-select estimator scope in contact form when clicking "Request This Scope"
+      const estimatorCta = document.getElementById("estimator-cta-link");
+      if (estimatorCta) {
+        estimatorCta.addEventListener("click", () => {
+          const scope = SITE_DATA.estimatorScopes[activeEstimatorScopeKey];
+          const selectEl = document.getElementById("project-type");
+          if (scope && selectEl) {
+            selectEl.value = scope.selectValue;
+          }
+        });
+      }
+
+      // Open Case Study Modal delegation
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest(".open-case-study-btn");
+        if (btn) {
+          openCaseStudyModal(btn.dataset.openCaseStudy);
+        }
+
+        const faqTrigger = e.target.closest(".faq-trigger");
+        if (faqTrigger) {
+          const item = faqTrigger.closest(".faq-item");
+          const isOpen = item.getAttribute("data-open") === "true";
+          item.setAttribute("data-open", String(!isOpen));
+          faqTrigger.setAttribute("aria-expanded", String(!isOpen));
+        }
+      });
+
+      // Close modal via close button, backdrop click, or Escape key
+      const closeModalBtn = document.getElementById("close-modal-btn");
+      const modalBackdrop = document.getElementById("case-study-modal");
+      const modalCtaBtn = document.getElementById("modal-cta-btn");
+
+      if (closeModalBtn) closeModalBtn.addEventListener("click", closeCaseStudyModal);
+      if (modalCtaBtn) modalCtaBtn.addEventListener("click", closeCaseStudyModal);
+      if (modalBackdrop) {
+        modalBackdrop.addEventListener("click", (e) => {
+          if (e.target === modalBackdrop) closeCaseStudyModal();
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeCaseStudyModal();
+      });
+
+      // Copy Email button
+      const copyEmailBtn = document.getElementById("copy-email-btn");
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener("click", () => {
+          copyToClipboard(SITE_DATA.brand.email, `Copied ${SITE_DATA.brand.email} to clipboard`);
+        });
+      }
+
+      // Contact Form submission with instant confirmation
+      const contactForm = document.getElementById("contact-form");
+      const confirmationBox = document.getElementById("contact-confirmation");
+      const confirmationSummary = document.getElementById("confirmation-summary");
+      const sendAnotherBtn = document.getElementById("send-another-btn");
+
+      if (contactForm) {
+        contactForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const nameInput = document.getElementById("client-name");
+          const emailInput = document.getElementById("client-email");
+          const typeInput = document.getElementById("project-type");
+          const briefInput = document.getElementById("project-brief");
+
+          const nameVal = nameInput.value.trim();
+          const emailVal = emailInput.value.trim();
+          const typeVal = typeInput.value;
+          const briefVal = briefInput.value.trim();
+
+          if (!nameVal || !emailVal || !briefVal) {
+            showToast("Please fill in your name, email, and project details.");
+            return;
+          }
+
+          confirmationSummary.textContent = `Thanks, ${nameVal}. Your note regarding a ${typeVal.toLowerCase()} has been prepared for ${SITE_DATA.brand.name} (${SITE_DATA.brand.email}). Expect a reply within one business day.`;
+
+          contactForm.classList.add("hidden");
+          confirmationBox.classList.remove("hidden");
+          if (window.lucide) lucide.createIcons();
+          showToast("Inquiry sent! Kishor Karthik will reply soon.");
+        });
+      }
+
+      if (sendAnotherBtn && contactForm && confirmationBox) {
+        sendAnotherBtn.addEventListener("click", () => {
+          contactForm.reset();
+          confirmationBox.classList.add("hidden");
+          contactForm.classList.remove("hidden");
+        });
+      }
+    });
+  </script>
+</body>
+</html>
