@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER / ARCHITECTS — Architecture shaped by intention.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-ivory: #F6F4EF;
+      --bg-warm: #EDE9E0;
+      --bg-stone: #E2DDD2;
+      --ink: #171614;
+      --ink-muted: #59554E;
+      --ink-subtle: #7E786E;
+      --terracotta: #B45D3B;
+      --terracotta-soft: rgba(180, 93, 59, 0.14);
+      --hairline: rgba(23, 22, 20, 0.14);
+      --hairline-strong: rgba(23, 22, 20, 0.28);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-ivory);
+      color: var(--ink);
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-ivory);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Entrance & Scroll Reveals */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-stagger {
+      opacity: 0;
+      animation: heroFadeUp 0.9s var(--ease) forwards;
+    }
+
+    .hero-stagger-1 { animation-delay: 0.12s; }
+    .hero-stagger-2 { animation-delay: 0.24s; }
+    .hero-stagger-3 { animation-delay: 0.36s; }
+
+    /* Shared Typography Helpers */
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+    }
+
+    .serif-display {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.02;
+    }
+
+    .link-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--hairline-strong);
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .link-arrow:hover {
+      color: var(--terracotta);
+      border-bottom-color: var(--terracotta);
+    }
+
+    .link-arrow .arrow-glyph {
+      display: inline-block;
+      transition: transform 0.3s var(--ease);
+    }
+
+    .link-arrow:hover .arrow-glyph {
+      transform: translateX(5px);
+    }
+
+    /* A. Navigation */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      padding: 22px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease), padding 0.35s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-nav.scrolled {
+      background-color: rgba(246, 244, 239, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom-color: var(--hairline);
+      padding: 16px 48px;
+    }
+
+    .wordmark {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      list-style: none;
+    }
+
+    .nav-list a,
+    .nav-list button {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 3px;
+      transition: color 0.25s ease;
+    }
+
+    .nav-list a::after,
+    .nav-list button::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--terracotta);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .nav-list a:hover,
+    .nav-list button:hover {
+      color: var(--terracotta);
+    }
+
+    .nav-list a:hover::after,
+    .nav-list button:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .mobile-toggle {
+      display: none;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 6px 2px;
+    }
+
+    /* Full-Screen Mobile Menu */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-ivory);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 24px 36px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease);
+    }
+
+    .mobile-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 20px;
+    }
+
+    .mobile-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mobile-links a,
+    .mobile-links button {
+      font-family: var(--font-serif);
+      font-size: 2.35rem;
+      font-weight: 400;
+      line-height: 1.15;
+      text-align: left;
+      transition: color 0.25s ease;
+    }
+
+    .mobile-links a:hover,
+    .mobile-links button:hover {
+      color: var(--terracotta);
+    }
+
+    /* B. Hero Section */
+    .hero {
+      position: relative;
+      min-height: 94vh;
+      padding: 112px 48px 44px;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 28px;
+    }
+
+    .hero-main {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-copy {
+      max-width: 560px;
+      z-index: 2;
+    }
+
+    .hero-copy .eyebrow {
+      margin-bottom: 22px;
+      display: block;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(3.4rem, 6.6vw, 5.75rem);
+      line-height: 0.97;
+      letter-spacing: -0.028em;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .hero-statement {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      max-width: 430px;
+      margin-bottom: 32px;
+    }
+
+    .hero-media {
+      position: relative;
+      height: clamp(420px, 68vh, 720px);
+      overflow: hidden;
+      background-color: var(--bg-stone);
+    }
+
+    .hero-media img {
+      transition: transform 1.2s var(--ease);
+    }
+
+    .hero-media:hover img {
+      transform: scale(1.03);
+    }
+
+    .hero-caption-strip {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background-color: rgba(246, 244, 239, 0.9);
+      backdrop-filter: blur(8px);
+      padding: 8px 12px;
+      font-size: 0.625rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      font-size: 0.6875rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      font-size: 0.6875rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    /* C. Selected Projects — Editorial Asymmetrical Grid */
+    .projects-section {
+      padding: 112px 48px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 64px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--hairline);
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-top: 10px;
+    }
+
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: 36px;
+      row-gap: 72px;
+      align-items: start;
+    }
+
+    .project-item {
+      cursor: pointer;
+    }
+
+    .project-item:nth-child(1) {
+      grid-column: span 7;
+    }
+
+    .project-item:nth-child(2) {
+      grid-column: span 5;
+      margin-top: 56px;
+    }
+
+    .project-item:nth-child(3) {
+      grid-column: 2 / span 5;
+    }
+
+    .project-item:nth-child(4) {
+      grid-column: span 6;
+      margin-top: 40px;
+    }
+
+    .project-frame {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-warm);
+      margin-bottom: 18px;
+    }
+
+    .project-item:nth-child(1) .project-frame {
+      aspect-ratio: 4 / 3;
+    }
+
+    .project-item:nth-child(2) .project-frame {
+      aspect-ratio: 4 / 5;
+    }
+
+    .project-item:nth-child(3) .project-frame {
+      aspect-ratio: 1 / 1;
+    }
+
+    .project-item:nth-child(4) .project-frame {
+      aspect-ratio: 16 / 11;
+    }
+
+    .project-frame img {
+      transition: transform 0.85s var(--ease), filter 0.65s var(--ease);
+    }
+
+    .project-item:hover .project-frame img {
+      transform: scale(1.04);
+      filter: brightness(0.96);
+    }
+
+    .project-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .project-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 6px;
+      transition: color 0.25s ease;
+    }
+
+    .project-item:hover .project-title {
+      color: var(--terracotta);
+    }
+
+    .project-location {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .project-meta {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+    }
+
+    .project-arrow {
+      font-size: 1.05rem;
+      padding-top: 6px;
+      transition: transform 0.3s var(--ease), color 0.25s ease;
+    }
+
+    .project-item:hover .project-arrow {
+      transform: translateX(5px);
+      color: var(--terracotta);
+    }
+
+    /* D. Studio Introduction — Split Editorial Composition */
+    .studio-intro {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      border-top: 1px solid var(--hairline);
+      background-color: var(--bg-warm);
+    }
+
+    .studio-text-col {
+      padding: 96px 64px 96px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 48px;
+    }
+
+    .studio-text-col h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 4.4vw, 3.85rem);
+      line-height: 1.05;
+      letter-spacing: -0.022em;
+      margin-top: 16px;
+      margin-bottom: 24px;
+    }
+
+    .studio-text-col p {
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      max-width: 450px;
+      margin-bottom: 18px;
+    }
+
+    .studio-index-note {
+      border-top: 1px solid var(--hairline);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.6875rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+    }
+
+    .studio-photo-col {
+      position: relative;
+      min-height: 540px;
+      overflow: hidden;
+      background-color: var(--bg-stone);
+    }
+
+    .studio-photo-col img {
+      transition: transform 1s var(--ease);
+    }
+
+    .studio-photo-col:hover img {
+      transform: scale(1.025);
+    }
+
+    /* E. Architectural Statement — Full-Bleed Visual Moment */
+    .statement-band {
+      position: relative;
+      width: 100%;
+      height: clamp(460px, 72vh, 680px);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 48px;
+    }
+
+    .statement-band img {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      filter: brightness(0.76) contrast(0.98);
+    }
+
+    .statement-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(23, 22, 20, 0.56) 0%,
+        rgba(23, 22, 20, 0.24) 55%,
+        rgba(23, 22, 20, 0.08) 100%
+      );
+      z-index: 1;
+    }
+
+    .statement-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      color: #F6F4EF;
+    }
+
+    .statement-content .eyebrow {
+      color: rgba(246, 244, 239, 0.78);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .statement-content h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.5rem, 5vw, 4.25rem);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+    }
+
+    .statement-accent-line {
+      width: 48px;
+      height: 1.5px;
+      background-color: var(--terracotta);
+      margin-top: 24px;
+    }
+
+    /* F. Approach — Three Restrained Design Principles */
+    .approach-section {
+      padding: 112px 48px;
+      border-top: 1px solid var(--hairline);
+      background-color: var(--bg-ivory);
+    }
+
+    .approach-intro {
+      max-width: 540px;
+      margin-bottom: 64px;
+    }
+
+    .approach-intro h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.2rem, 4vw, 3.25rem);
+      line-height: 1.08;
+      margin-top: 12px;
+    }
+
+    .principles-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .principle-card {
+      padding: 36px 36px 36px 0;
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+      transition: background-color 0.3s ease;
+    }
+
+    .principle-card:nth-child(2) {
+      padding-left: 36px;
+    }
+
+    .principle-card:nth-child(3) {
+      padding-left: 36px;
+      padding-right: 0;
+      border-right: none;
+    }
+
+    .principle-num {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--terracotta);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .principle-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .principle-desc {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      max-width: 320px;
+    }
+
+    /* G. Closing / Contact Section & Footer */
+    .closing-section {
+      padding: 112px 48px 88px;
+      background-color: var(--bg-warm);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .closing-inner {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+      padding-bottom: 72px;
+      border-bottom: 1px solid var(--hairline);
+      flex-wrap: wrap;
+    }
+
+    .closing-inner h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.75rem, 5.6vw, 4.75rem);
+      line-height: 1;
+      letter-spacing: -0.025em;
+      margin-top: 14px;
+      margin-bottom: 24px;
+    }
+
+    .closing-inner p {
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      max-width: 440px;
+    }
+
+    .closing-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .enquiry-btn {
+      background-color: var(--ink);
+      color: var(--bg-ivory);
+      padding: 15px 28px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: background-color 0.25s ease, transform 0.25s var(--ease);
+    }
+
+    .enquiry-btn:hover {
+      background-color: var(--terracotta);
+      transform: translateY(-2px);
+    }
+
+    .direct-contact-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+
+    .direct-contact-row a:hover,
+    .direct-contact-row button:hover {
+      color: var(--terracotta);
+    }
+
+    .footer-grid {
+      padding-top: 44px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-col-title {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--terracotta);
+    }
+
+    .footer-base {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Project Case Study Drawer / Modal */
+    .project-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(23, 22, 20, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .project-modal-backdrop.open {
+      display: flex;
+    }
+
+    .project-modal {
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--hairline-strong);
+      max-width: 820px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      max-height: 90vh;
+    }
+
+    .project-modal-img {
+      min-height: 320px;
+      background-color: var(--bg-stone);
+    }
+
+    .project-modal-content {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .project-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .project-modal-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .close-x {
+      font-size: 1.5rem;
+      line-height: 1;
+      padding: 2px 6px;
+      color: var(--ink);
+    }
+
+    .close-x:hover {
+      color: var(--terracotta);
+    }
+
+    .project-modal-desc {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+    }
+
+    .project-spec-table {
+      list-style: none;
+      border-top: 1px solid var(--hairline);
+      margin-bottom: 24px;
+      font-size: 0.84rem;
+    }
+
+    .project-spec-table li {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .project-spec-table span:first-child {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+    }
+
+    /* Enquiry Drawer */
+    .enquiry-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(23, 22, 20, 0.55);
+      z-index: 160;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .enquiry-drawer-backdrop.open {
+      display: flex;
+    }
+
+    .enquiry-drawer {
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      background-color: var(--bg-ivory);
+      border-left: 1px solid var(--hairline-strong);
+      padding: 36px 32px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .enquiry-drawer h3 {
+      font-family: var(--font-serif);
+      font-size: 2.25rem;
+      font-weight: 400;
+      line-height: 1.08;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .enquiry-drawer > div > p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+
+    .form-field {
+      margin-bottom: 16px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin-bottom: 6px;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      background-color: var(--bg-warm);
+      border: 1px solid var(--hairline-strong);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--terracotta);
+    }
+
+    .enquiry-success {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background-color: var(--terracotta-soft);
+      border-left: 2px solid var(--terracotta);
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .site-nav,
+      .site-nav.scrolled {
+        padding: 18px 28px;
+      }
+
+      .hero {
+        padding: 104px 28px 36px;
+      }
+
+      .hero-main {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .hero-media {
+        height: 420px;
+      }
+
+      .projects-section,
+      .approach-section,
+      .closing-section,
+      .statement-band {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+
+      .studio-intro {
+        grid-template-columns: 1fr;
+      }
+
+      .studio-text-col {
+        padding: 64px 28px;
+      }
+
+      .studio-photo-col {
+        min-height: 400px;
+      }
+
+      .principles-list {
+        grid-template-columns: 1fr;
+      }
+
+      .principle-card,
+      .principle-card:nth-child(2),
+      .principle-card:nth-child(3) {
+        padding: 28px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .principle-card:nth-child(3) {
+        border-bottom: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-list {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-block;
+      }
+
+      .editorial-grid {
+        grid-template-columns: 1fr;
+        row-gap: 48px;
+      }
+
+      .project-item:nth-child(1),
+      .project-item:nth-child(2),
+      .project-item:nth-child(3),
+      .project-item:nth-child(4) {
+        grid-column: span 1;
+        margin-top: 0;
+      }
+
+      .project-item:nth-child(2) .project-frame,
+      .project-item:nth-child(3) .project-frame,
+      .project-item:nth-child(4) .project-frame {
+        aspect-ratio: 4 / 3;
+      }
+
+      .project-modal {
+        grid-template-columns: 1fr;
+      }
+
+      .project-modal-img {
+        min-height: 220px;
+        max-height: 240px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- A. Navigation -->
+  <header class="site-nav" id="siteNav">
+    <a href="#top" class="wordmark">ATELIER / ARCHITECTS</a>
+
+    <ul class="nav-list">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#studio">Studio</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><button type="button" data-open-enquiry>Contact</button></li>
+    </ul>
+
+    <button type="button" class="mobile-toggle" id="openMobileMenu" aria-label="Open menu">Menu</button>
+  </header>
+
+  <!-- Mobile Full-Screen Navigation -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-top">
+      <span class="wordmark">ATELIER / ARCHITECTS</span>
+      <button type="button" class="mobile-toggle" id="closeMobileMenu">Close</button>
+    </div>
+
+    <ul class="mobile-links">
+      <li><a href="#work" class="mobile-nav-link">Work</a></li>
+      <li><a href="#studio" class="mobile-nav-link">Studio</a></li>
+      <li><a href="#approach" class="mobile-nav-link">Approach</a></li>
+      <li><button type="button" id="mobileEnquiryTrigger">Contact</button></li>
+    </ul>
+
+    <div class="eyebrow">Architecture shaped by intention</div>
+  </div>
+
+  <!-- B. Hero Section -->
+  <section class="hero" id="top">
+    <div class="hero-main">
+      <div class="hero-copy">
+        <span class="eyebrow hero-stagger hero-stagger-1">Architectural Practice • Spatial Design</span>
+        <h1 class="hero-stagger hero-stagger-2">Architecture shaped by <em>intention.</em></h1>
+        <p class="hero-statement hero-stagger hero-stagger-3">
+          Spaces that connect people, place and possibility.
+        </p>
+        <div class="hero-stagger hero-stagger-3">
+          <a href="#work" class="link-arrow">
+            Explore Our Work <span class="arrow-glyph">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-media hero-stagger hero-stagger-2">
+        <img
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80"
+          alt="Minimalist concrete and glass residence overlooking calm water and hills in warm daylight"
+          loading="eager"
+        />
+        <span class="hero-caption-strip">01 — Coastal Limestone Pavilion</span>
+      </div>
+    </div>
+
+    <div class="hero-meta-bar">
+      <span>Selected Residential & Cultural Works</span>
+      <a href="#work" class="scroll-cue">Scroll to explore ↓</a>
+    </div>
+  </section>
+
+  <!-- C. Selected Projects -->
+  <section class="projects-section" id="work">
+    <div class="section-header reveal">
+      <div>
+        <span class="eyebrow">Selected Projects</span>
+        <h2>Built works across distinct landscapes.</h2>
+      </div>
+      <span class="eyebrow">04 Commissions</span>
+    </div>
+
+    <div class="editorial-grid">
+      <!-- Project 1 -->
+      <article class="project-item reveal" data-project-key="cliff-house">
+        <div class="project-frame">
+          <img
+            src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80"
+            alt="The Cliff House overlooking the sea in Santorini, Greece"
+            loading="lazy"
+          />
+        </div>
+        <div class="project-row">
+          <div>
+            <h3 class="project-title">The Cliff House</h3>
+            <p class="project-location">Santorini, Greece</p>
+            <p class="project-meta">Coastal Residence • 2025</p>
+          </div>
+          <span class="project-arrow">→</span>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project-item reveal" data-project-key="casa-oliva">
+        <div class="project-frame">
+          <img
+            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80"
+            alt="Casa Oliva warm plaster and timber interior in Tuscany, Italy"
+            loading="lazy"
+          />
+        </div>
+        <div class="project-row">
+          <div>
+            <h3 class="project-title">Casa Oliva</h3>
+            <p class="project-location">Tuscany, Italy</p>
+            <p class="project-meta">Country House • 2024</p>
+          </div>
+          <span class="project-arrow">→</span>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project-item reveal" data-project-key="terra-residence">
+        <div class="project-frame">
+          <img
+            src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80"
+            alt="Terra Residence warm earth architecture in Alentejo, Portugal"
+            loading="lazy"
+          />
+        </div>
+        <div class="project-row">
+          <div>
+            <h3 class="project-title">Terra Residence</h3>
+            <p class="project-location">Alentejo, Portugal</p>
+            <p class="project-meta">Earth & Courtyard Home • 2025</p>
+          </div>
+          <span class="project-arrow">→</span>
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="project-item reveal" data-project-key="stillwater-retreat">
+        <div class="project-frame">
+          <img
+            src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80"
+            alt="The Stillwater Retreat serene minimalist pavilion in Kyoto, Japan"
+            loading="lazy"
+          />
+        </div>
+        <div class="project-row">
+          <div>
+            <h3 class="project-title">The Stillwater Retreat</h3>
+            <p class="project-location">Kyoto, Japan</p>
+            <p class="project-meta">Quiet Sanctuary • 2026</p>
+          </div>
+          <span class="project-arrow">→</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- D. Studio Introduction -->
+  <section class="studio-intro" id="studio">
+    <div class="studio-text-col reveal">
+      <div>
+        <span class="eyebrow">Studio</span>
+        <h2>Good architecture begins with understanding.</h2>
+        <p>
+          We approach every commission by listening closely to the land, the daily rhythms of the people who inhabit it, and the quiet shifts of daylight across seasons.
+        </p>
+        <p>
+          Rather than imposing ornament, our buildings frame calm thresholds between shelter and nature—using honest textures that deepen in character over time.
+        </p>
+      </div>
+
+      <div class="studio-index-note">
+        <span>Practice Ethos</span>
+        <span>Material • Light • Restraint</span>
+      </div>
+    </div>
+
+    <div class="studio-photo-col">
+      <img
+        src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80"
+        alt="Sunlit architectural wall and garden foliage with soft natural shadows"
+        loading="lazy"
+      />
+    </div>
+  </section>
+
+  <!-- E. Architectural Statement -->
+  <section class="statement-band" aria-label="Architectural Statement">
+    <img
+      src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80"
+      alt="Monolithic warm stone and timber architectural detail"
+      loading="lazy"
+    />
+    <div class="statement-scrim" aria-hidden="true"></div>
+    <div class="statement-content reveal">
+      <span class="eyebrow">Architectural Thesis</span>
+      <h2>Less, but considered.<br />Designed to belong.</h2>
+      <div class="statement-accent-line"></div>
+    </div>
+  </section>
+
+  <!-- F. Approach -->
+  <section class="approach-section" id="approach">
+    <div class="approach-intro reveal">
+      <span class="eyebrow">Approach</span>
+      <h2>Three principles guiding every line we draw.</h2>
+    </div>
+
+    <div class="principles-list">
+      <div class="principle-card reveal">
+        <div>
+          <span class="principle-num">01 — Context</span>
+          <h3 class="principle-title">Context</h3>
+          <p class="principle-desc">
+            Understanding the landscape, culture and character of each place.
+          </p>
+        </div>
+        <span class="eyebrow">Site & Climate</span>
+      </div>
+
+      <div class="principle-card reveal">
+        <div>
+          <span class="principle-num">02 — Materiality</span>
+          <h3 class="principle-title">Materiality</h3>
+          <p class="principle-desc">
+            Working with natural materials, texture, light and proportion.
+          </p>
+        </div>
+        <span class="eyebrow">Tactile Craft</span>
+      </div>
+
+      <div class="principle-card reveal">
+        <div>
+          <span class="principle-num">03 — Permanence</span>
+          <h3 class="principle-title">Permanence</h3>
+          <p class="principle-desc">
+            Creating spaces that remain meaningful beyond passing trends.
+          </p>
+        </div>
+        <span class="eyebrow">Enduring Form</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- G. Contact / Closing Section & Footer -->
+  <footer class="closing-section" id="contact">
+    <div class="closing-inner reveal">
+      <div>
+        <span class="eyebrow">New Commissions</span>
+        <h2>Have a place in mind?</h2>
+        <p>
+          Whether you are planning a private residence, a quiet retreat, or a thoughtful transformation, we welcome early conversations.
+        </p>
+      </div>
+
+      <div class="closing-actions">
+        <button type="button" class="enquiry-btn" data-open-enquiry>
+          Start a Project Enquiry <span>→</span>
+        </button>
+        <div class="direct-contact-row">
+          <a href="mailto:studio@atelierarchitects.example">studio@atelierarchitects.example</a>
+          <span>•</span>
+          <a href="#work">Instagram</a>
+          <span>•</span>
+          <a href="#work">Are.na</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-grid">
+      <div>
+        <span class="wordmark">ATELIER / ARCHITECTS</span>
+        <p style="margin-top: 12px; max-width: 260px;">
+          Contemporary architectural practice focused on quiet spatial clarity, natural materials, and enduring proportion.
+        </p>
+      </div>
+
+      <div>
+        <span class="footer-col-title">Navigation</span>
+        <ul class="footer-links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#studio">Studio</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><button type="button" data-open-enquiry>Contact</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <span class="footer-col-title">Contact</span>
+        <ul class="footer-links">
+          <li><a href="mailto:studio@atelierarchitects.example">studio@atelierarchitects.example</a></li>
+          <li><span>+30 2286 019 440</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <span class="footer-col-title">Studio Location</span>
+        <ul class="footer-links">
+          <li><span>Via del Ponte 42</span></li>
+          <li><span>International Commissions</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-base">
+      <span>© <span id="copyrightYear"></span> ATELIER / ARCHITECTS. All rights reserved.</span>
+      <span>Architecture shaped by intention</span>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="project-modal-backdrop" id="projectModalBackdrop" aria-hidden="true">
+    <div class="project-modal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
+      <div class="project-modal-img">
+        <img id="modalProjectImg" src="" alt="" />
+      </div>
+      <div class="project-modal-content">
+        <div>
+          <div class="project-modal-head">
+            <div>
+              <span class="eyebrow" id="modalProjectMeta"></span>
+              <h3 class="project-modal-title" id="modalProjectTitle" style="margin-top: 6px;"></h3>
+            </div>
+            <button type="button" class="close-x" id="closeProjectModal" aria-label="Close project details">×</button>
+          </div>
+          <p class="project-modal-desc" id="modalProjectDesc"></p>
+          <ul class="project-spec-table" id="modalProjectSpecs"></ul>
+        </div>
+        <button type="button" class="link-arrow" id="modalStartEnquiry">
+          Inquire about a similar project <span class="arrow-glyph">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enquiry Drawer -->
+  <div class="enquiry-drawer-backdrop" id="enquiryDrawerBackdrop" aria-hidden="true">
+    <aside class="enquiry-drawer" role="dialog" aria-modal="true" aria-label="Project Enquiry">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="eyebrow">Project Enquiry</span>
+          <button type="button" class="close-x" id="closeEnquiryDrawer" aria-label="Close enquiry drawer">×</button>
+        </div>
+
+        <h3>Have a place in mind?</h3>
+        <p>Tell us about your site, programme, and rough timeline. We respond to every thoughtful note.</p>
+
+        <form id="enquiryForm">
+          <div class="form-field">
+            <label for="enqName">Your Name</label>
+            <input type="text" id="enqName" placeholder="Clara Lindholm" required />
+          </div>
+
+          <div class="form-field">
+            <label for="enqEmail">Email Address</label>
+            <input type="email" id="enqEmail" placeholder="clara@example.com" required />
+          </div>
+
+          <div class="form-field">
+            <label for="enqLocation">Site Location</label>
+            <input type="text" id="enqLocation" placeholder="Region or setting" required />
+          </div>
+
+          <div class="form-field">
+            <label for="enqScope">Project Scope</label>
+            <select id="enqScope">
+              <option value="Private Residence">Private Residence</option>
+              <option value="Retreat / Hospitality">Retreat / Hospitality</option>
+              <option value="Adaptive Reuse / Extension">Adaptive Reuse / Extension</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="enqNotes">Brief & Vision</label>
+            <textarea id="enqNotes" rows="3" placeholder="Share what draws you to the site and what you hope to build..." required></textarea>
+          </div>
+
+          <button type="submit" class="enquiry-btn" style="width: 100%; justify-content: center;">
+            Send Enquiry <span>→</span>
+          </button>
+          <div class="enquiry-success" id="enquirySuccess"></div>
+        </form>
+      </div>
+
+      <span class="eyebrow" style="margin-top: 24px; display: block;">ATELIER / ARCHITECTS</span>
+    </aside>
+  </div>
+
+  <script>
+    // Year
+    document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+
+    // Subtle Navigation Transition on Scroll
+    const siteNav = document.getElementById('siteNav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 42) {
+        siteNav.classList.add('scrolled');
+      } else {
+        siteNav.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // Mobile Full-Screen Menu
+    const openMobileMenu = document.getElementById('openMobileMenu');
+    const closeMobileMenu = document.getElementById('closeMobileMenu');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+    const mobileEnquiryTrigger = document.getElementById('mobileEnquiryTrigger');
+
+    const setMobileDrawer = (open) => {
+      mobileDrawer.classList.toggle('open', open);
+      mobileDrawer.setAttribute('aria-hidden', String(!open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+
+    openMobileMenu.addEventListener('click', () => setMobileDrawer(true));
+    closeMobileMenu.addEventListener('click', () => setMobileDrawer(false));
+    mobileNavLinks.forEach(link => link.addEventListener('click', () => setMobileDrawer(false)));
+
+    // Scroll-Triggered Reveals
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // Selected Projects Case Study Data
+    const projectsCatalog = {
+      'cliff-house': {
+        title: 'The Cliff House',
+        location: 'Santorini, Greece',
+        category: 'Coastal Residence',
+        year: '2025',
+        image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80',
+        desc: 'Carved into volcanic rock above the Aegean, The Cliff House pairs lime-washed masonry and deep shaded loggias with uninterrupted horizon views and calm stone courtyards.',
+        specs: [
+          ['Location', 'Santorini, Greece'],
+          ['Category', 'Coastal Residence'],
+          ['Completion', '2025'],
+          ['Materials', 'Lime Plaster, Basalt & Teak']
+        ]
+      },
+      'casa-oliva': {
+        title: 'Casa Oliva',
+        location: 'Tuscany, Italy',
+        category: 'Country House',
+        year: '2024',
+        image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80',
+        desc: 'Set among mature olive groves, Casa Oliva balances warm hand-troweled plaster walls, chestnut beams, and wide garden openings that invite gentle cross-ventilation.',
+        specs: [
+          ['Location', 'Tuscany, Italy'],
+          ['Category', 'Country House'],
+          ['Completion', '2024'],
+          ['Materials', 'Raw Plaster, Chestnut & Stone']
+        ]
+      },
+      'terra-residence': {
+        title: 'Terra Residence',
+        location: 'Alentejo, Portugal',
+        category: 'Earth & Courtyard Home',
+        year: '2025',
+        image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80',
+        desc: 'Thick earth-toned walls regulate indoor warmth across wide plains while a central planted court anchors quiet family life outdoors.',
+        specs: [
+          ['Location', 'Alentejo, Portugal'],
+          ['Category', 'Earth & Courtyard Home'],
+          ['Completion', '2025'],
+          ['Materials', 'Terracotta Earth, Cork & Oak']
+        ]
+      },
+      'stillwater-retreat': {
+        title: 'The Stillwater Retreat',
+        location: 'Kyoto, Japan',
+        category: 'Quiet Sanctuary',
+        year: '2026',
+        image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80',
+        desc: 'Designed around still water, cedar joinery, and filtered natural light, The Stillwater Retreat offers an unhurried refuge shaped by proportion and silence.',
+        specs: [
+          ['Location', 'Kyoto, Japan'],
+          ['Category', 'Quiet Sanctuary'],
+          ['Completion', '2026'],
+          ['Materials', 'Japanese Cedar, Stone & Washi']
+        ]
+      }
+    };
+
+    // Project Modal Logic
+    const projectModalBackdrop = document.getElementById('projectModalBackdrop');
+    const closeProjectModal = document.getElementById('closeProjectModal');
+    const modalProjectImg = document.getElementById('modalProjectImg');
+    const modalProjectMeta = document.getElementById('modalProjectMeta');
+    const modalProjectTitle = document.getElementById('modalProjectTitle');
+    const modalProjectDesc = document.getElementById('modalProjectDesc');
+    const modalProjectSpecs = document.getElementById('modalProjectSpecs');
+    const modalStartEnquiry = document.getElementById('modalStartEnquiry');
+
+    document.querySelectorAll('.project-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const key = item.dataset.projectKey;
+        const data = projectsCatalog[key];
+        if (!data) return;
+
+        modalProjectImg.src = data.image;
+        modalProjectImg.alt = `${data.title} — ${data.location}`;
+        modalProjectMeta.textContent = `${data.category} \u2022 ${data.year}`;
+        modalProjectTitle.textContent = data.title;
+        modalProjectDesc.textContent = data.desc;
+        modalProjectSpecs.innerHTML = data.specs
+          .map(([label, val]) => `<li><span>${label}</span><span>${val}</span></li>`)
+          .join('');
+
+        projectModalBackdrop.classList.add('open');
+        projectModalBackdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    const hideProjectModal = () => {
+      projectModalBackdrop.classList.remove('open');
+      projectModalBackdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    closeProjectModal.addEventListener('click', hideProjectModal);
+    projectModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === projectModalBackdrop) hideProjectModal();
+    });
+
+    // Enquiry Drawer Logic
+    const enquiryDrawerBackdrop = document.getElementById('enquiryDrawerBackdrop');
+    const closeEnquiryDrawer = document.getElementById('closeEnquiryDrawer');
+    const enquiryForm = document.getElementById('enquiryForm');
+    const enquirySuccess = document.getElementById('enquirySuccess');
+
+    const openEnquiryDrawer = () => {
+      enquiryDrawerBackdrop.classList.add('open');
+      enquiryDrawerBackdrop.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const hideEnquiryDrawer = () => {
+      enquiryDrawerBackdrop.classList.remove('open');
+      enquiryDrawerBackdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    document.querySelectorAll('[data-open-enquiry]').forEach(btn => {
+      btn.addEventListener('click', openEnquiryDrawer);
+    });
+
+    mobileEnquiryTrigger.addEventListener('click', () => {
+      setMobileDrawer(false);
+      openEnquiryDrawer();
+    });
+
+    modalStartEnquiry.addEventListener('click', () => {
+      hideProjectModal();
+      openEnquiryDrawer();
+    });
+
+    closeEnquiryDrawer.addEventListener('click', hideEnquiryDrawer);
+    enquiryDrawerBackdrop.addEventListener('click', (e) => {
+      if (e.target === enquiryDrawerBackdrop) hideEnquiryDrawer();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        hideProjectModal();
+        hideEnquiryDrawer();
+        setMobileDrawer(false);
+      }
+    });
+
+    enquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('enqName').value.trim();
+      const loc = document.getElementById('enqLocation').value.trim();
+      const scope = document.getElementById('enqScope').value;
+
+      enquirySuccess.style.display = 'block';
+      enquirySuccess.textContent = `Thank you, ${name}. Your note regarding a ${scope.toLowerCase()} in ${loc || 'your site'} has been recorded.`;
+      enquiryForm.reset();
+    });
+  </script>
+</body>
+</html>
