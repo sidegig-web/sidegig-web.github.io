@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>airbud — Super Light. Seriously Comfortable.</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+    <!-- airbud Design Tokens -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stone: {
+                            canvas: '#F8F7F4',
+                            warm: '#EFECE6',
+                            line: '#E2DFD7',
+                            deep: '#D5D0C5'
+                        },
+                        obsidian: {
+                            DEFAULT: '#212A2F',
+                            hover: '#323E45',
+                            muted: '#576065'
+                        },
+                        sage: {
+                            DEFAULT: '#3B5249',
+                            light: '#4C685D',
+                            tint: '#E7ECE9'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'soft': '0 12px 32px -10px rgba(33, 42, 47, 0.08)',
+                        'card': '0 2px 14px -2px rgba(33, 42, 47, 0.05)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8F7F4;
+            color: #212A2F;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Tactile sneaker zoom */
+        .shoe-zoom {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .group:hover .shoe-zoom {
+            transform: scale(1.045);
+        }
+
+        /* Active Color Swatch Ring */
+        .swatch-selected {
+            outline: 2px solid #212A2F;
+            outline-offset: 2px;
+            transform: scale(1.08);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8F7F4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5D0C5;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B4AEA0;
+        }
+    </style>
+</head>
+<body class="bg-stone-canvas text-obsidian font-sans overflow-x-hidden selection:bg-obsidian selection:text-white">
+
+    <!-- 1. TOP ANNOUNCEMENT BAR -->
+    <div id="announcement-bar" class="bg-obsidian text-white text-xs py-2.5 px-4 relative z-50">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <button type="button" id="promo-prev" aria-label="Previous message" class="text-white/70 hover:text-white p-1 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+
+            <p id="promo-text" class="text-center font-medium tracking-wide truncate">
+                Free shipping on orders over ₹4,999. Easy 30-day returns.
+            </p>
+
+            <button type="button" id="promo-next" aria-label="Next message" class="text-white/70 hover:text-white p-1 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. STICKY NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-line">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+            <!-- Left: Mobile Hamburger + Desktop Primary Links -->
+            <div class="flex items-center gap-6">
+                <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 -ml-2 text-obsidian hover:bg-stone-warm rounded-lg transition-colors">
+                    <svg id="menu-open-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    <svg id="menu-close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+
+                <nav class="hidden lg:flex items-center gap-7 text-xs font-bold uppercase tracking-[0.12em] text-obsidian">
+                    <button type="button" onclick="setGenderAndScroll('Men')" class="hover:text-sage transition-colors">Men</button>
+                    <button type="button" onclick="setGenderAndScroll('Women')" class="hover:text-sage transition-colors">Women</button>
+                    <a href="#favorites" class="hover:text-sage transition-colors">New Arrivals</a>
+                </nav>
+            </div>
+
+            <!-- Center: Minimalist Lowercase Wordmark "airbud" -->
+            <a href="#top" class="flex items-center gap-2 group">
+                <span class="text-2xl sm:text-[28px] font-extrabold tracking-[-0.04em] lowercase text-obsidian group-hover:text-sage transition-colors">
+                    airbud
+                </span>
+                <span class="w-1.5 h-1.5 rounded-full bg-sage mt-1.5"></span>
+            </a>
+
+            <!-- Right: Secondary Links + Search + Shopping Bag -->
+            <div class="flex items-center gap-3 sm:gap-6">
+                <nav class="hidden lg:flex items-center gap-7 text-xs font-bold uppercase tracking-[0.12em] text-obsidian">
+                    <a href="#sustainability" class="hover:text-sage transition-colors">Sustainability</a>
+                    <a href="#materials" class="hover:text-sage transition-colors">Our Materials</a>
+                </nav>
+
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <button type="button" id="search-toggle-btn" aria-label="Search footwear" class="p-2 rounded-full hover:bg-stone-warm text-obsidian transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+                    </button>
+
+                    <button type="button" id="cart-open-btn" aria-label="Open shopping bag" class="relative inline-flex items-center gap-2 px-3 py-2 rounded-full hover:bg-stone-warm text-obsidian transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7z"/><path stroke-linecap="round" d="M9 7V5a3 3 0 016 0v2"/></svg>
+                        <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-obsidian text-white text-[11px] font-bold">
+                            1
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Search Panel -->
+        <div id="search-bar-panel" class="hidden border-t border-stone-line bg-stone-canvas px-4 py-3.5">
+            <div class="max-w-3xl mx-auto flex items-center gap-3">
+                <svg class="w-5 h-5 text-obsidian-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+                <input type="text" id="live-search-input" placeholder="Search Tree Runner, Wool Lounger, Trail, Slip-on..." class="w-full text-sm bg-transparent outline-none text-obsidian placeholder:text-obsidian-muted/70">
+                <button type="button" id="search-close-btn" class="text-xs font-bold uppercase tracking-wider text-obsidian-muted hover:text-obsidian px-2 py-1">Close</button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu-panel" class="hidden lg:hidden bg-white border-t border-stone-line px-5 py-6 space-y-4">
+            <div class="flex flex-col space-y-3 text-sm font-bold uppercase tracking-wider text-obsidian">
+                <button type="button" onclick="setGenderAndScroll('Men'); toggleMobileMenu(false)" class="text-left py-1.5 border-b border-stone-line/60">Men</button>
+                <button type="button" onclick="setGenderAndScroll('Women'); toggleMobileMenu(false)" class="text-left py-1.5 border-b border-stone-line/60">Women</button>
+                <a href="#favorites" onclick="toggleMobileMenu(false)" class="py-1.5 border-b border-stone-line/60">New Arrivals</a>
+                <a href="#materials" onclick="toggleMobileMenu(false)" class="py-1.5 border-b border-stone-line/60">Our Materials</a>
+                <a href="#sustainability" onclick="toggleMobileMenu(false)" class="py-1.5">Sustainability</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- 3. FULL-BLEED EDITORIAL HERO SECTION -->
+        <section class="relative min-h-[76vh] lg:min-h-[84vh] flex items-end lg:items-center overflow-hidden bg-obsidian">
+            <!-- Hero Lifestyle Footwear Image -->
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1800&q=85"
+                 onerror="this.onerror=null;this.src='https://placehold.co/1600x900/212A2F/F8F7F4?text=airbud+Super+Light+Footwear';"
+                 alt="Lightweight sustainable knit sneaker in natural motion"
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-85 scale-[1.01]">
+
+            <!-- Editorial Gradient Overlay for High Contrast Readability -->
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/45 to-obsidian/15 lg:bg-gradient-to-r lg:from-obsidian/85 lg:via-obsidian/45 lg:to-transparent"></div>
+
+            <!-- Hero Content -->
+            <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+                <div class="max-w-xl space-y-5">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-[0.14em]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+                        <span>Tree Fiber &amp; Merino Wool</span>
+                    </span>
+
+                    <h1 class="text-4xl sm:text-6xl lg:text-[64px] font-extrabold text-white tracking-[-0.03em] leading-[1.04]">
+                        Super Light. Seriously Comfortable.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-white/90 font-normal leading-relaxed">
+                        Crafted with silky eucalyptus tree fiber and temperature-regulating Merino wool for cloud-like everyday movement.
+                    </p>
+
+                    <div class="pt-3 flex flex-wrap items-center gap-3.5">
+                        <button type="button" onclick="setGenderAndScroll('Men')"
+                                class="px-8 py-3.5 rounded-md bg-white hover:bg-stone-warm text-obsidian text-xs font-extrabold uppercase tracking-[0.14em] transition-all active:scale-[0.98] shadow-soft">
+                            Shop Men
+                        </button>
+                        <button type="button" onclick="setGenderAndScroll('Women')"
+                                class="px-8 py-3.5 rounded-md bg-white hover:bg-stone-warm text-obsidian text-xs font-extrabold uppercase tracking-[0.14em] transition-all active:scale-[0.98] shadow-soft">
+                            Shop Women
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. "OUR FAVORITES" INTERACTIVE TABBED SHOWCASE -->
+        <section id="favorites" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <!-- Header & Active Gender Indicator -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <p id="gender-context-pill" class="text-xs font-bold uppercase tracking-[0.14em] text-sage mb-2">
+                    Showing All-Gender Favorites
+                </p>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-obsidian">
+                    Our Favorites
+                </h2>
+            </div>
+
+            <!-- Interactive Category Tabs -->
+            <div class="flex items-center justify-center border-b border-stone-line mb-12">
+                <div class="flex items-center gap-6 sm:gap-12" role="tablist">
+                    <button type="button" data-tab="everyday" class="fav-tab pb-4 text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-obsidian border-b-2 border-obsidian transition-all">
+                        Everyday
+                    </button>
+                    <button type="button" data-tab="running" class="fav-tab pb-4 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-obsidian-muted hover:text-obsidian border-b-2 border-transparent transition-all">
+                        Running
+                    </button>
+                    <button type="button" data-tab="lounging" class="fav-tab pb-4 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-obsidian-muted hover:text-obsidian border-b-2 border-transparent transition-all">
+                        Lounging
+                    </button>
+                    <button type="button" data-tab="all" class="fav-tab pb-4 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-obsidian-muted hover:text-obsidian border-b-2 border-transparent transition-all">
+                        View All (6)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footwear Cards Grid -->
+            <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+            <!-- Empty Search State -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-stone-line">
+                <p class="text-xl font-bold text-obsidian mb-2">No matching styles found</p>
+                <p class="text-sm text-obsidian-muted mb-5">Try clearing your search or viewing all signature silhouettes.</p>
+                <button type="button" onclick="resetCatalogView()" class="px-6 py-2.5 rounded-md bg-obsidian text-white text-xs font-bold uppercase tracking-wider">
+                    Reset View
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. FULL-WIDTH MATERIAL INNOVATION BANNER -->
+        <section id="materials" class="bg-stone-warm border-y border-stone-line py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                    <div class="lg:col-span-6">
+                        <div class="rounded-2xl overflow-hidden bg-white shadow-soft aspect-[4/3]">
+                            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1200&q=85"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/1000x750/EFECE6/212A2F?text=Natural+Materials';"
+                                 alt="Close-up tactile weave of natural sneaker materials"
+                                 class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 space-y-6">
+                        <span class="inline-block text-xs font-bold uppercase tracking-[0.14em] text-sage">
+                            Material Innovation
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.025em] text-obsidian leading-tight">
+                            Made From Nature, For Everyday
+                        </h2>
+                        <p class="text-base text-obsidian-muted leading-relaxed">
+                            Instead of relying on heavy synthetic plastics, we engineer footwear from renewable, breathable fibers that move naturally with your stride.
+                        </p>
+
+                        <!-- 3 Natural Material Infographic Badges -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                            <div class="bg-white p-5 rounded-xl border border-stone-line shadow-card">
+                                <div class="w-10 h-10 rounded-full bg-sage-tint text-sage flex items-center justify-center mb-3.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 6c-4 0-7-3-7-7 4 0 7 3 7 7zm0-4c4 0 7-3 7-7-4 0-7 3-7 7z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="text-sm font-extrabold text-obsidian">Tree Fiber</h3>
+                                <p class="text-xs text-obsidian-muted mt-1 leading-relaxed">
+                                    Silky, cooling eucalyptus knit engineered for warm-weather breathability.
+                                </p>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-xl border border-stone-line shadow-card">
+                                <div class="w-10 h-10 rounded-full bg-sage-tint text-sage flex items-center justify-center mb-3.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="text-sm font-extrabold text-obsidian">Merino Wool</h3>
+                                <p class="text-xs text-obsidian-muted mt-1 leading-relaxed">
+                                    Superfine, moisture-wicking fleece that stays cozy when cool and airy when warm.
+                                </p>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-xl border border-stone-line shadow-card">
+                                <div class="w-10 h-10 rounded-full bg-sage-tint text-sage flex items-center justify-center mb-3.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="text-sm font-extrabold text-obsidian">Sugarcane Foam</h3>
+                                <p class="text-xs text-obsidian-muted mt-1 leading-relaxed">
+                                    Cushioned, springy midsoles crafted from renewable sugarcane base polymers.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. SHOP BY CATEGORY 3-COLUMN GRID -->
+        <section class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-[0.14em] text-sage mb-1.5">Explore Silhouettes</p>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-obsidian">Shop by Category</h2>
+                </div>
+                <button type="button" onclick="selectFavoriteTab('all', true)" class="text-xs font-extrabold uppercase tracking-[0.12em] text-obsidian hover:text-sage underline underline-offset-4 self-start sm:self-auto">
+                    Explore Full Lineup &rarr;
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Card 1: Everyday Sneakers -->
+                <div onclick="selectFavoriteTab('everyday', true)" class="group cursor-pointer relative rounded-2xl overflow-hidden aspect-[4/5] bg-stone-warm shadow-card">
+                    <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=85"
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x1000/EFECE6/212A2F?text=Everyday+Sneakers';"
+                         alt="Everyday Sneakers" class="w-full h-full object-cover shoe-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/20 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6 text-white">
+                        <h3 class="text-2xl font-extrabold tracking-tight">Everyday Sneakers</h3>
+                        <p class="text-xs text-white/85 mt-1">Breezy knit staples built for all-day city walking.</p>
+                        <span class="mt-4 inline-block px-5 py-2.5 rounded-md bg-white text-obsidian text-[11px] font-extrabold uppercase tracking-[0.12em] group-hover:bg-stone-warm transition-colors">
+                            Shop Everyday
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Active Runners -->
+                <div onclick="selectFavoriteTab('running', true)" class="group cursor-pointer relative rounded-2xl overflow-hidden aspect-[4/5] bg-stone-warm shadow-card">
+                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=900&q=85"
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x1000/EFECE6/212A2F?text=Active+Runners';"
+                         alt="Active Runners" class="w-full h-full object-cover shoe-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/20 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6 text-white">
+                        <h3 class="text-2xl font-extrabold tracking-tight">Active Runners</h3>
+                        <p class="text-xs text-white/85 mt-1">Responsive sugarcane cushioning and locked-in support.</p>
+                        <span class="mt-4 inline-block px-5 py-2.5 rounded-md bg-white text-obsidian text-[11px] font-extrabold uppercase tracking-[0.12em] group-hover:bg-stone-warm transition-colors">
+                            Shop Running
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Slip-Ons & Loungers -->
+                <div onclick="selectFavoriteTab('lounging', true)" class="group cursor-pointer relative rounded-2xl overflow-hidden aspect-[4/5] bg-stone-warm shadow-card">
+                    <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=900&q=85"
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x1000/EFECE6/212A2F?text=Slip-Ons+%26+Loungers';"
+                         alt="Slip-Ons and Loungers" class="w-full h-full object-cover shoe-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/20 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6 text-white">
+                        <h3 class="text-2xl font-extrabold tracking-tight">Slip-Ons &amp; Loungers</h3>
+                        <p class="text-xs text-white/85 mt-1">Zero-lace ease for flights, errands, and slow mornings.</p>
+                        <span class="mt-4 inline-block px-5 py-2.5 rounded-md bg-white text-obsidian text-[11px] font-extrabold uppercase tracking-[0.12em] group-hover:bg-stone-warm transition-colors">
+                            Shop Lounging
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. SUSTAINABILITY & COMFORT STORY SPLIT SECTION -->
+        <section id="sustainability" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-t border-stone-line">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6 order-2 lg:order-1">
+                    <span class="inline-block text-xs font-bold uppercase tracking-[0.14em] text-sage">
+                        Thoughtful Design
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-obsidian leading-tight">
+                        Light on Your Feet. Gentle on the Planet.
+                    </h2>
+                    <p class="text-base text-obsidian-muted leading-relaxed">
+                        Every pair of airbud sneakers is engineered with single-piece breathable knit uppers that eliminate heavy seams, reduce excess material waste, and flex effortlessly from your first step.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-6 pt-3 border-t border-stone-line">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-obsidian">215g</p>
+                            <p class="text-xs text-obsidian-muted mt-1">Featherlight average shoe weight for fatigue-free days</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-sage">Machine Washable</p>
+                            <p class="text-xs text-obsidian-muted mt-1">Remove insoles &amp; laces, toss in a gentle cold cycle, air dry</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="button" onclick="selectFavoriteTab('all', true)"
+                                class="px-7 py-3.5 rounded-md bg-obsidian hover:bg-obsidian-hover text-white text-xs font-extrabold uppercase tracking-[0.14em] transition-all">
+                            Experience the Comfort
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 order-1 lg:order-2">
+                    <div class="rounded-2xl overflow-hidden bg-stone-warm shadow-soft aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1200&q=85"
+                             onerror="this.onerror=null;this.src='https://placehold.co/1000x750/F8F7F4/212A2F?text=Breathable+Knit+Engineering';"
+                             alt="Minimalist lightweight sneaker in natural setting"
+                             class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. CLEAN DEMO FOOTER (NO LEGAL / COPYRIGHT WALLS) -->
+    <footer class="bg-obsidian text-white pt-16 pb-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-white/15">
+                <!-- Newsletter Signup -->
+                <div class="lg:col-span-5 space-y-4">
+                    <p class="text-xs font-bold uppercase tracking-[0.14em] text-white/70">Enter your email to stay in touch</p>
+                    <h3 class="text-2xl font-extrabold tracking-tight text-white">
+                        First dibs on new colorways and lightweight drops.
+                    </h3>
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-2.5 pt-1" novalidate>
+                        <input type="email" id="newsletter-email" required placeholder="you@example.com"
+                               class="flex-1 px-4 py-3 rounded-md bg-white/10 border border-white/25 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-white">
+                        <button type="submit" class="px-6 py-3 rounded-md bg-white hover:bg-stone-warm text-obsidian text-xs font-extrabold uppercase tracking-[0.12em] transition-colors shrink-0">
+                            Sign Up
+                        </button>
+                    </form>
+                    <p id="newsletter-msg" class="text-xs text-emerald-300"></p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-[0.14em] text-white/60 mb-4">Shop</p>
+                        <ul class="space-y-2.5 text-white/85">
+                            <li><button type="button" onclick="setGenderAndScroll('Men')" class="hover:text-white">Men's Shoes</button></li>
+                            <li><button type="button" onclick="setGenderAndScroll('Women')" class="hover:text-white">Women's Shoes</button></li>
+                            <li><button type="button" onclick="selectFavoriteTab('everyday', true)" class="hover:text-white">Everyday Sneakers</button></li>
+                            <li><button type="button" onclick="selectFavoriteTab('running', true)" class="hover:text-white">Running Shoes</button></li>
+                            <li><button type="button" onclick="selectFavoriteTab('lounging', true)" class="hover:text-white">Slip-Ons &amp; Loungers</button></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-[0.14em] text-white/60 mb-4">Help</p>
+                        <ul class="space-y-2.5 text-white/85">
+                            <li><button type="button" onclick="showToast('Free shipping on orders over ₹4,999 across India.')" class="hover:text-white">Shipping &amp; Delivery</button></li>
+                            <li><button type="button" onclick="showToast('30-day wear-test returns on all pairs.')" class="hover:text-white">30-Day Trial</button></li>
+                            <li><button type="button" onclick="openSizeGuideModal()" class="hover:text-white">UK Size Guide</button></li>
+                            <li><button type="button" onclick="showToast('Wash cold on delicate cycle and air dry.')" class="hover:text-white">Care Instructions</button></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-[0.14em] text-white/60 mb-4">Materials</p>
+                        <ul class="space-y-2.5 text-white/85">
+                            <li><a href="#materials" class="hover:text-white">Eucalyptus Tree Fiber</a></li>
+                            <li><a href="#materials" class="hover:text-white">Superfine Merino Wool</a></li>
+                            <li><a href="#materials" class="hover:text-white">Sugarcane Midsoles</a></li>
+                            <li><a href="#sustainability" class="hover:text-white">Lightweight Design</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Minimalist Non-Legal Demo Footer Line -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/65">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg font-extrabold tracking-tight lowercase text-white">airbud</span>
+                    <span>&mdash; Demo Footwear Concept</span>
+                </div>
+                <p>Crafted with natural materials for everyday comfort.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SLIDE-OUT SHOPPING BAG DRAWER -->
+    <div id="cart-overlay" class="fixed inset-0 z-50 hidden bg-obsidian/50 backdrop-blur-xs transition-opacity">
+        <aside id="cart-drawer" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-stone-canvas shadow-2xl flex flex-col justify-between">
+            <!-- Drawer Top + Free Shipping Bar -->
+            <div class="p-6 bg-white border-b border-stone-line">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <h2 class="text-lg font-extrabold uppercase tracking-[0.1em] text-obsidian">Your Bag</h2>
+                        <span id="drawer-item-count" class="text-xs font-semibold text-obsidian-muted">(1 pair)</span>
+                    </div>
+                    <button type="button" id="cart-close-btn" aria-label="Close bag" class="p-2 rounded-full hover:bg-stone-warm text-obsidian">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <!-- Free Shipping Progress Bar (₹4,999 threshold) -->
+                <div class="bg-stone-canvas rounded-lg p-3.5 border border-stone-line">
+                    <p id="shipping-status-text" class="text-xs font-semibold text-obsidian mb-2">
+                        Congrats! You’ve unlocked FREE standard shipping.
+                    </p>
+                    <div class="w-full h-1.5 rounded-full bg-stone-line overflow-hidden">
+                        <div id="shipping-progress-bar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Line Items -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+            <!-- Drawer Footer -->
+            <div class="p-6 bg-white border-t border-stone-line space-y-4">
+                <div class="flex items-center justify-between text-xs font-semibold text-obsidian-muted">
+                    <span>Shipping</span>
+                    <span id="cart-shipping-cost" class="text-sage font-bold uppercase">FREE</span>
+                </div>
+                <div class="flex items-baseline justify-between">
+                    <span class="text-sm font-bold uppercase tracking-wider text-obsidian">Subtotal</span>
+                    <span id="cart-subtotal" class="text-xl font-extrabold text-obsidian">₹7,499</span>
+                </div>
+                <button type="button" id="checkout-btn" class="w-full py-4 px-6 rounded-md bg-obsidian hover:bg-obsidian-hover text-white text-xs font-extrabold uppercase tracking-[0.14em] transition-all active:scale-[0.98]">
+                    Proceed to Checkout
+                </button>
+                <p class="text-[11px] text-center text-obsidian-muted">
+                    Free 30-day returns &amp; exchanges on all orders.
+                </p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- QUICK-VIEW & SIZE GUIDE MODAL -->
+    <div id="universal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/55 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-stone-line shadow-2xl relative">
+            <button type="button" id="close-universal-modal" aria-label="Close modal" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-stone-canvas hover:bg-stone-warm text-obsidian flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div id="universal-modal-body" class="p-6 sm:p-8"></div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-full bg-obsidian text-white text-xs font-semibold shadow-xl">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="toast-message">Added to bag</span>
+    </div>
+
+    <!-- VANILLA JAVASCRIPT -->
+    <script>
+        // FOOTWEAR CATALOG DATA
+        const SHOES = [
+            {
+                id: 'tree-runner',
+                name: 'Tree Runner',
+                subtitle: 'Breezy, Everyday Sneaker',
+                category: 'everyday',
+                price: 7499,
+                badge: 'Best Seller',
+                material: 'Silky Eucalyptus Tree Fiber Upper',
+                image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=85',
+                colors: [
+                    { name: 'Kaikoura White', hex: '#F3F1EC' },
+                    { name: 'Jet Black', hex: '#222629' },
+                    { name: 'Hazy Pine', hex: '#4B6358' },
+                    { name: 'Mist Grey', hex: '#B8BCBF' }
+                ],
+                defaultColor: 'Kaikoura White',
+                defaultSize: 'UK 9',
+                description: 'Our signature warm-weather sneaker knitted from silky-smooth eucalyptus fiber. Ultra-lightweight, breathable, and cushioned with springy sugarcane foam.'
+            },
+            {
+                id: 'wool-runner',
+                name: 'Wool Runner',
+                subtitle: 'Cozy, Everyday Sneaker',
+                category: 'everyday',
+                price: 7999,
+                badge: 'Iconic Comfort',
+                material: 'Superfine ZQ Merino Wool',
+                image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85',
+                colors: [
+                    { name: 'Natural Grey', hex: '#8F9194' },
+                    { name: 'Natural Black', hex: '#26292B' },
+                    { name: 'Savanna Night', hex: '#2C3A47' },
+                    { name: 'Warm Cream', hex: '#EAE4D7' }
+                ],
+                defaultColor: 'Natural Grey',
+                defaultSize: 'UK 9',
+                description: 'The sneaker that started it all. Soft, itch-free Merino wool regulates temperature naturally so you can even wear them sockless.'
+            },
+            {
+                id: 'tree-dasher-2',
+                name: 'Tree Dasher 2',
+                subtitle: 'Responsive Everyday Runner',
+                category: 'running',
+                price: 9499,
+                badge: 'Active Performance',
+                material: 'Zonal Tree Knit + Dual-Density Foam',
+                image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=900&q=85',
+                colors: [
+                    { name: 'Blizzard White', hex: '#F5F5F3' },
+                    { name: 'Obsidian Black', hex: '#1F2428' },
+                    { name: 'Forest Moss', hex: '#3B5249' },
+                    { name: 'Terracotta Clay', hex: '#C66D53' }
+                ],
+                defaultColor: 'Blizzard White',
+                defaultSize: 'UK 9',
+                description: 'Engineered for road runs, gym sessions, and brisk daily walks with a flared crash-pad heel and grippy natural rubber outsole.'
+            },
+            {
+                id: 'wool-lounger',
+                name: 'Wool Lounger',
+                subtitle: 'Easy Slip-On Comfort',
+                category: 'lounging',
+                price: 6999,
+                badge: 'Travel Favorite',
+                material: 'Plush Merino Wool Slip-On',
+                image: 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=900&q=85',
+                colors: [
+                    { name: 'Oatmeal Heather', hex: '#DDD6C8' },
+                    { name: 'Charcoal Slate', hex: '#383E42' },
+                    { name: 'Deep Navy', hex: '#253342' }
+                ],
+                defaultColor: 'Oatmeal Heather',
+                defaultSize: 'UK 8',
+                description: 'No laces, zero fuss. Slip into cloud-soft Merino wool for airport security lines, coffee runs, and working from home.'
+            },
+            {
+                id: 'tree-piper',
+                name: 'Tree Piper',
+                subtitle: 'Classic Low-Top Court Sneaker',
+                category: 'everyday',
+                price: 7699,
+                badge: 'Clean Classic',
+                material: 'Textured Eucalyptus Weave',
+                image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=900&q=85',
+                colors: [
+                    { name: 'Chalk White', hex: '#F6F4EF' },
+                    { name: 'Sage Leaf', hex: '#6F8579' },
+                    { name: 'Midnight Ink', hex: '#222831' }
+                ],
+                defaultColor: 'Chalk White',
+                defaultSize: 'UK 9',
+                description: 'A crisp, versatile low-top silhouette crafted with breathable tree fiber so your classic court sneaker never feels stiff or heavy.'
+            },
+            {
+                id: 'trail-runner-swt',
+                name: 'Trail Runner SWT',
+                subtitle: 'All-Terrain Outdoor Grip',
+                category: 'running',
+                price: 9999,
+                badge: 'All-Weather',
+                material: 'Water-Repellent Wool & Ripstop',
+                image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85',
+                colors: [
+                    { name: 'Deep Pine', hex: '#2D4239' },
+                    { name: 'Stony Ridge', hex: '#9E9A90' },
+                    { name: 'Trail Black', hex: '#202427' }
+                ],
+                defaultColor: 'Deep Pine',
+                defaultSize: 'UK 10',
+                description: 'Built for gravel paths, forest trails, and wet pavement with 4mm multi-directional lugs and a protective debris-blocking collar.'
+            }
+        ];
+
+        const UK_SIZES = ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'];
+
+        // INTERACTIVE STATE
+        const selectedColors = {};
+        const selectedSizes = {};
+        SHOES.forEach(s => {
+            selectedColors[s.id] = s.defaultColor;
+            selectedSizes[s.id] = s.defaultSize;
+        });
+
+        let activeTab = 'everyday';
+        let activeGender = 'All-Gender';
+        let searchQuery = '';
+
+        let cart = [
+            {
+                key: 'tree-runner__Kaikoura White__UK 9',
+                shoeId: 'tree-runner',
+                name: 'Tree Runner',
+                color: 'Kaikoura White',
+                size: 'UK 9',
+                price: 7499,
+                image: SHOES[0].image,
+                qty: 1
+            }
+        ];
+
+        // ANNOUNCEMENT ROTATOR
+        const promos = [
+            'Free shipping on orders over ₹4,999. Easy 30-day returns.',
+            'Featherlight Tree Fiber & Merino Wool sneakers built for all-day comfort.',
+            'Machine washable designs — wear them sockless, wash cold, air dry.'
+        ];
+        let promoIdx = 0;
+        const promoTextEl = document.getElementById('promo-text');
+        document.getElementById('promo-next').addEventListener('click', () => {
+            promoIdx = (promoIdx + 1) % promos.length;
+            promoTextEl.textContent = promos[promoIdx];
+        });
+        document.getElementById('promo-prev').addEventListener('click', () => {
+            promoIdx = (promoIdx - 1 + promos.length) % promos.length;
+            promoTextEl.textContent = promos[promoIdx];
+        });
+
+        // MOBILE MENU & LIVE SEARCH
+        const mobileMenuPanel = document.getElementById('mobile-menu-panel');
+        const menuOpenIcon = document.getElementById('menu-open-icon');
+        const menuCloseIcon = document.getElementById('menu-close-icon');
+
+        function toggleMobileMenu(force) {
+            const isHidden = mobileMenuPanel.classList.contains('hidden');
+            const open = typeof force === 'boolean' ? force : isHidden;
+            mobileMenuPanel.classList.toggle('hidden', !open);
+            menuOpenIcon.classList.toggle('hidden', open);
+            menuCloseIcon.classList.toggle('hidden', !open);
+        }
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => toggleMobileMenu());
+
+        const searchBarPanel = document.getElementById('search-bar-panel');
+        const liveSearchInput = document.getElementById('live-search-input');
+        document.getElementById('search-toggle-btn').addEventListener('click', () => {
+            searchBarPanel.classList.toggle('hidden');
+            if (!searchBarPanel.classList.contains('hidden')) liveSearchInput.focus();
+        });
+        document.getElementById('search-close-btn').addEventListener('click', () => {
+            searchBarPanel.classList.add('hidden');
+            searchQuery = '';
+            liveSearchInput.value = '';
+            renderProductsGrid();
+        });
+        liveSearchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim().toLowerCase();
+            if (searchQuery) activeTab = 'all';
+            syncTabUI();
+            renderProductsGrid();
+        });
+
+        // TAB & GENDER FILTER CONTROLS
+        function syncTabUI() {
+            document.querySelectorAll('.fav-tab').forEach(btn => {
+                const isMatch = btn.getAttribute('data-tab') === activeTab;
+                btn.classList.toggle('text-obsidian', isMatch);
+                btn.classList.toggle('font-extrabold', isMatch);
+                btn.classList.toggle('border-obsidian', isMatch);
+                btn.classList.toggle('text-obsidian-muted', !isMatch);
+                btn.classList.toggle('font-bold', !isMatch);
+                btn.classList.toggle('border-transparent', !isMatch);
+            });
+        }
+
+        window.selectFavoriteTab = function(tabKey, shouldScroll = false) {
+            activeTab = tabKey;
+            syncTabUI();
+            renderProductsGrid();
+            if (shouldScroll) {
+                document.getElementById('favorites').scrollIntoView({ behavior: 'smooth' });
+            }
+        };
+
+        document.querySelectorAll('.fav-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectFavoriteTab(btn.getAttribute('data-tab'), false);
+            });
+        });
+
+        window.setGenderAndScroll = function(genderLabel) {
+            activeGender = genderLabel;
+            document.getElementById('gender-context-pill').textContent = `Showing ${genderLabel}'s Favorites`;
+            selectFavoriteTab('all', true);
+            showToast(`Viewing ${genderLabel}'s collection`);
+        };
+
+        window.resetCatalogView = function() {
+            searchQuery = '';
+            liveSearchInput.value = '';
+            activeGender = 'All-Gender';
+            document.getElementById('gender-context-pill').textContent = 'Showing All-Gender Favorites';
+            selectFavoriteTab('all', false);
+        };
+
+        // RENDER FOOTWEAR CARDS
+        function renderProductsGrid() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+
+            const filtered = SHOES.filter(shoe => {
+                const matchesTab = activeTab === 'all' || shoe.category === activeTab;
+                const matchesQuery = !searchQuery ||
+                    shoe.name.toLowerCase().includes(searchQuery) ||
+                    shoe.subtitle.toLowerCase().includes(searchQuery) ||
+                    shoe.material.toLowerCase().includes(searchQuery) ||
+                    shoe.colors.some(c => c.name.toLowerCase().includes(searchQuery));
+                return matchesTab && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(shoe => {
+                const currentColor = selectedColors[shoe.id];
+                const currentSize = selectedSizes[shoe.id];
+                const colorObj = shoe.colors.find(c => c.name === currentColor) || shoe.colors[0];
+
+                const swatchesHTML = shoe.colors.map(c => {
+                    const activeCls = c.name === currentColor ? 'swatch-selected' : 'opacity-85 hover:opacity-100';
+                    return `
+                        <button type="button"
+                                onclick="selectShoeColor('${shoe.id}', '${c.name}')"
+                                aria-label="Select ${c.name}"
+                                title="${c.name}"
+                                class="w-6 h-6 rounded-full border border-obsidian/20 transition-all ${activeCls}"
+                                style="background-color: ${c.hex};">
+                        </button>
+                    `;
+                }).join('');
+
+                const sizesHTML = UK_SIZES.map(sz => {
+                    const isSelected = sz === currentSize;
+                    const cls = isSelected
+                        ? 'bg-obsidian text-white border-obsidian font-bold'
+                        : 'bg-stone-canvas text-obsidian border-stone-line hover:border-obsidian font-medium';
+                    return `
+                        <button type="button"
+                                onclick="selectShoeSize('${shoe.id}', '${sz}')"
+                                class="px-2.5 py-1.5 rounded text-[11px] border transition-colors ${cls}">
+                            ${sz}
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <article class="group bg-white rounded-2xl border border-stone-line shadow-card overflow-hidden flex flex-col justify-between transition-all hover:shadow-soft">
+                        <div>
+                            <!-- Sneaker Image Container -->
+                            <div class="relative aspect-[4/4] bg-stone-warm overflow-hidden">
+                                <img src="${shoe.image}"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/800x800/EFECE6/212A2F?text=${encodeURIComponent(shoe.name)}';"
+                                     alt="${shoe.name} in ${currentColor}"
+                                     onclick="openQuickViewModal('${shoe.id}')"
+                                     class="w-full h-full object-cover shoe-zoom cursor-pointer">
+
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded bg-white/95 text-obsidian text-[10px] font-extrabold uppercase tracking-[0.12em] shadow-xs">
+                                    ${shoe.badge}
+                                </span>
+
+                                <button type="button" onclick="openQuickViewModal('${shoe.id}')"
+                                        class="absolute top-3.5 right-3.5 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity px-3 py-1.5 rounded bg-obsidian/90 text-white text-[10px] font-bold uppercase tracking-wider">
+                                    Quick View
+                                </button>
+
+                                <!-- Active Color Pill -->
+                                <div class="absolute bottom-3.5 left-3.5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-xs border border-stone-line">
+                                    <span class="w-3 h-3 rounded-full border border-obsidian/25" style="background-color: ${colorObj.hex};"></span>
+                                    <span class="text-[11px] font-semibold text-obsidian">${currentColor}</span>
+                                </div>
+                            </div>
+
+                            <!-- Details & Interactive Swatches -->
+                            <div class="p-6 pb-4">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <h3 onclick="openQuickViewModal('${shoe.id}')" class="text-xl font-extrabold text-obsidian hover:text-sage cursor-pointer transition-colors">
+                                            ${shoe.name}
+                                        </h3>
+                                        <p class="text-xs text-obsidian-muted mt-0.5">${shoe.subtitle}</p>
+                                    </div>
+                                    <span class="text-base font-extrabold text-obsidian">₹${shoe.price.toLocaleString('en-IN')}</span>
+                                </div>
+
+                                <!-- Swatches Row -->
+                                <div class="mt-4 pt-4 border-t border-stone-line">
+                                    <div class="flex items-center justify-between mb-2.5">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-obsidian-muted">Color: <strong class="text-obsidian">${currentColor}</strong></span>
+                                    </div>
+                                    <div class="flex items-center gap-2.5">
+                                        ${swatchesHTML}
+                                    </div>
+                                </div>
+
+                                <!-- Quick-Add UK Size Selector Pills -->
+                                <div class="mt-4 pt-4 border-t border-stone-line">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-obsidian-muted">Select Size</span>
+                                        <button type="button" onclick="openSizeGuideModal()" class="text-[11px] font-semibold text-obsidian-muted hover:text-obsidian underline">
+                                            Size Chart
+                                        </button>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${sizesHTML}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Add to Bag CTA -->
+                        <div class="p-6 pt-2">
+                            <button type="button" onclick="addToCart('${shoe.id}')"
+                                    class="w-full py-3.5 px-4 rounded-md bg-obsidian hover:bg-obsidian-hover text-white text-xs font-extrabold uppercase tracking-[0.13em] transition-all active:scale-[0.98]">
+                                Add to Bag &mdash; ₹${shoe.price.toLocaleString('en-IN')}
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        window.selectShoeColor = function(shoeId, colorName) {
+            selectedColors[shoeId] = colorName;
+            renderProductsGrid();
+        };
+
+        window.selectShoeSize = function(shoeId, sizeLabel) {
+            selectedSizes[shoeId] = sizeLabel;
+            renderProductsGrid();
+        };
+
+        // SLIDE-OUT SHOPPING BAG DRAWER
+        const cartOverlay = document.getElementById('cart-overlay');
+        function openCartDrawer() {
+            renderCart();
+            cartOverlay.classList.remove('hidden');
+        }
+        function closeCartDrawer() {
+            cartOverlay.classList.add('hidden');
+        }
+        document.getElementById('cart-open-btn').addEventListener('click', openCartDrawer);
+        document.getElementById('cart-close-btn').addEventListener('click', closeCartDrawer);
+        cartOverlay.addEventListener('click', (e) => {
+            if (e.target === cartOverlay) closeCartDrawer();
+        });
+
+        window.addToCart = function(shoeId, overrideColor, overrideSize) {
+            const shoe = SHOES.find(s => s.id === shoeId);
+            if (!shoe) return;
+            const color = overrideColor || selectedColors[shoeId] || shoe.defaultColor;
+            const size = overrideSize || selectedSizes[shoeId] || shoe.defaultSize;
+            const key = `${shoe.id}__${color}__${size}`;
+
+            const existing = cart.find(item => item.key === key);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    key,
+                    shoeId: shoe.id,
+                    name: shoe.name,
+                    color,
+                    size,
+                    price: shoe.price,
+                    image: shoe.image,
+                    qty: 1
+                });
+            }
+            updateCartBadge();
+            openCartDrawer();
+            showToast(`Added ${shoe.name} (${color}, ${size}) to bag`);
+        };
+
+        window.updateCartQty = function(key, delta) {
+            const idx = cart.findIndex(item => item.key === key);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartBadge();
+            renderCart();
+        };
+
+        function updateCartBadge() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('drawer-item-count').textContent = `(${totalQty} ${totalQty === 1 ? 'pair' : 'pairs'})`;
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const shippingCostEl = document.getElementById('cart-shipping-cost');
+            const shippingTextEl = document.getElementById('shipping-status-text');
+            const shippingBarEl = document.getElementById('shipping-progress-bar');
+
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const threshold = 4999;
+            const remaining = Math.max(0, threshold - subtotal);
+            const pct = Math.min(100, (subtotal / threshold) * 100);
+
+            shippingBarEl.style.width = `${pct}%`;
+            if (subtotal === 0) {
+                shippingTextEl.textContent = 'Add ₹4,999+ to unlock FREE standard shipping.';
+                shippingCostEl.textContent = '₹299';
+            } else if (remaining > 0) {
+                shippingTextEl.textContent = `Add ₹${remaining.toLocaleString('en-IN')} more for FREE standard shipping.`;
+                shippingCostEl.textContent = '₹299';
+            } else {
+                shippingTextEl.textContent = 'Congrats! You’ve unlocked FREE standard shipping.';
+                shippingCostEl.textContent = 'FREE';
+            }
+
+            subtotalEl.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16">
+                        <p class="text-lg font-extrabold text-obsidian mb-1.5">Your bag is currently empty</p>
+                        <p class="text-xs text-obsidian-muted mb-6">Step into featherlight tree fiber and Merino wool sneakers.</p>
+                        <button type="button" onclick="closeCartDrawer()" class="px-6 py-3 rounded-md bg-obsidian text-white text-xs font-extrabold uppercase tracking-wider">
+                            Shop Favorites
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex gap-4 bg-white p-4 rounded-xl border border-stone-line">
+                    <img src="${item.image}"
+                         onerror="this.onerror=null;this.src='https://placehold.co/160x160/EFECE6/212A2F?text=airbud';"
+                         alt="${item.name}" class="w-20 h-20 rounded-lg object-cover shrink-0 bg-stone-warm">
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="text-sm font-extrabold text-obsidian">${item.name}</h4>
+                                <span class="text-sm font-extrabold text-obsidian">₹${(item.price * item.qty).toLocaleString('en-IN')}</span>
+                            </div>
+                            <p class="text-xs text-obsidian-muted mt-0.5">${item.color} &bull; ${item.size}</p>
+                        </div>
+
+                        <div class="flex items-center justify-between mt-3">
+                            <div class="inline-flex items-center rounded border border-stone-line bg-stone-canvas">
+                                <button type="button" onclick="updateCartQty('${item.key}', -1)" class="w-7 h-7 flex items-center justify-center text-obsidian font-bold hover:bg-stone-warm">&minus;</button>
+                                <span class="px-2.5 text-xs font-bold text-obsidian">${item.qty}</span>
+                                <button type="button" onclick="updateCartQty('${item.key}', 1)" class="w-7 h-7 flex items-center justify-center text-obsidian font-bold hover:bg-stone-warm">+</button>
+                            </div>
+                            <button type="button" onclick="updateCartQty('${item.key}', -${item.qty})" class="text-[11px] font-semibold text-obsidian-muted hover:text-obsidian underline">
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('checkout-btn').addEventListener('click', () => {
+            if (cart.length === 0) {
+                showToast('Add a pair of sneakers to your bag first.');
+                return;
+            }
+            const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            cart = [];
+            updateCartBadge();
+            closeCartDrawer();
+            showToast(`Demo Checkout Complete! Order total: ₹${total.toLocaleString('en-IN')}`);
+        });
+
+        // UNIVERSAL MODAL (QUICK VIEW & UK SIZE CHART)
+        const universalModal = document.getElementById('universal-modal');
+        const universalModalBody = document.getElementById('universal-modal-body');
+
+        function openModal(html) {
+            universalModalBody.innerHTML = html;
+            universalModal.classList.remove('hidden');
+            universalModal.classList.add('flex');
+        }
+        function closeUniversalModal() {
+            universalModal.classList.add('hidden');
+            universalModal.classList.remove('flex');
+        }
+        document.getElementById('close-universal-modal').addEventListener('click', closeUniversalModal);
+        universalModal.addEventListener('click', (e) => {
+            if (e.target === universalModal) closeUniversalModal();
+        });
+
+        window.openQuickViewModal = function(shoeId) {
+            const shoe = SHOES.find(s => s.id === shoeId);
+            if (!shoe) return;
+            const currentColor = selectedColors[shoe.id];
+            const currentSize = selectedSizes[shoe.id];
+
+            openModal(`
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                    <div class="rounded-xl overflow-hidden aspect-square bg-stone-warm">
+                        <img src="${shoe.image}" alt="${shoe.name}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="space-y-4">
+                        <span class="inline-block text-[11px] font-extrabold uppercase tracking-[0.14em] text-sage">${shoe.badge}</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-obsidian">${shoe.name}</h3>
+                        <p class="text-lg font-extrabold text-obsidian">₹${shoe.price.toLocaleString('en-IN')}</p>
+                        <p class="text-sm text-obsidian-muted leading-relaxed">${shoe.description}</p>
+                        <div class="p-3.5 rounded-xl bg-stone-canvas border border-stone-line space-y-1.5 text-xs">
+                            <p><strong class="text-obsidian">Material:</strong> ${shoe.material}</p>
+                            <p><strong class="text-obsidian">Selected Color:</strong> ${currentColor}</p>
+                            <p><strong class="text-obsidian">Selected Size:</strong> ${currentSize}</p>
+                        </div>
+                        <button type="button" onclick="closeUniversalModal(); addToCart('${shoe.id}', '${currentColor}', '${currentSize}')"
+                                class="w-full py-3.5 px-6 rounded-md bg-obsidian hover:bg-obsidian-hover text-white text-xs font-extrabold uppercase tracking-[0.13em] transition-colors">
+                            Add to Bag &mdash; ₹${shoe.price.toLocaleString('en-IN')}
+                        </button>
+                    </div>
+                </div>
+            `);
+        };
+
+        window.openSizeGuideModal = function() {
+            openModal(`
+                <div class="space-y-4">
+                    <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-sage">Fit &amp; Sizing</span>
+                    <h3 class="text-2xl font-extrabold text-obsidian">airbud UK Footwear Size Chart</h3>
+                    <p class="text-xs text-obsidian-muted">Our knit uppers conform naturally to your foot. If you are between sizes, we recommend sizing up.</p>
+                    <div class="overflow-x-auto border border-stone-line rounded-xl">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-stone-warm text-obsidian font-extrabold uppercase">
+                                <tr>
+                                    <th class="py-3 px-4">UK Size</th>
+                                    <th class="py-3 px-4">EU Size</th>
+                                    <th class="py-3 px-4">US Men</th>
+                                    <th class="py-3 px-4">Foot Length (cm)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-line">
+                                <tr><td class="py-2.5 px-4 font-bold">UK 7</td><td class="py-2.5 px-4">41</td><td class="py-2.5 px-4">8</td><td class="py-2.5 px-4">25.4 cm</td></tr>
+                                <tr><td class="py-2.5 px-4 font-bold">UK 8</td><td class="py-2.5 px-4">42</td><td class="py-2.5 px-4">9</td><td class="py-2.5 px-4">26.2 cm</td></tr>
+                                <tr><td class="py-2.5 px-4 font-bold">UK 9</td><td class="py-2.5 px-4">43</td><td class="py-2.5 px-4">10</td><td class="py-2.5 px-4">27.1 cm</td></tr>
+                                <tr><td class="py-2.5 px-4 font-bold">UK 10</td><td class="py-2.5 px-4">44</td><td class="py-2.5 px-4">11</td><td class="py-2.5 px-4">27.9 cm</td></tr>
+                                <tr><td class="py-2.5 px-4 font-bold">UK 11</td><td class="py-2.5 px-4">45</td><td class="py-2.5 px-4">12</td><td class="py-2.5 px-4">28.8 cm</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `);
+        };
+
+        // NEWSLETTER & TOAST
+        document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            const msgEl = document.getElementById('newsletter-msg');
+            if (!emailInput.value.includes('@')) {
+                msgEl.textContent = 'Please enter a valid email address.';
+                return;
+            }
+            msgEl.textContent = 'You’re on the list! Watch your inbox for upcoming airbud drops.';
+            emailInput.value = '';
+        });
+
+        let toastTimer;
+        window.showToast = function(message) {
+            const toast = document.getElementById('toast-banner');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        };
+
+        // INITIAL RENDER
+        renderProductsGrid();
+        updateCartBadge();
+    </script>
+</body>
+</html>
