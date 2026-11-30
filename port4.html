@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kishorkarthik — Web Design & Development</title>
+  <meta name="description" content="Selected web builds and live demos by kishorkarthik." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080808;
+      --grid-line: rgba(255, 255, 255, 0.035);
+      --surface: #111113;
+      --surface-hover: #18181B;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-hover: rgba(255, 255, 255, 0.28);
+      --text: #F4F4F5;
+      --text-muted: #A1A1AA;
+      --text-dim: #71717A;
+      --wf-blue: #146EF5;
+      --wf-blue-hover: #0F5CD1;
+      --accent-orange: #FF4D00;
+      --green: #22C55E;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Minimal Nav Bar (Webflow Studio style) */
+    .topbar {
+      width: 100%;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 8, 8, 0.82);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-mark {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      background: var(--wf-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+    }
+
+    /* Main Linktree Container */
+    .hub {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 44px 20px 64px;
+      flex: 1;
+    }
+
+    /* Profile Header */
+    .profile {
+      margin-bottom: 32px;
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #18181B 0%, #27272A 100%);
+      border: 1px solid var(--border-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #FFFFFF;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .avatar::after {
+      content: "";
+      position: absolute;
+      bottom: -3px;
+      right: -3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      background: var(--accent-orange);
+      border: 2px solid var(--bg);
+    }
+
+    .profile-title h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .profile-title p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .bio {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* Action Bar (Webflow Blue Primary + Copy Email) */
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .btn-wf {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--wf-blue);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all var(--transition);
+    }
+
+    .btn-wf:hover {
+      background: var(--wf-blue-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(20, 110, 245, 0.35);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    /* Group Divider Label */
+    .group-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin: 32px 0 12px;
+    }
+
+    /* Linktree Cards Stack */
+    .link-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: all var(--transition);
+      position: relative;
+    }
+
+    .link-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .link-card:hover .arrow-icon {
+      transform: translate(2px, -2px);
+      color: #FFFFFF;
+    }
+
+    /* Mini Live Thumbnail Preview inside Link Card */
+    .thumb {
+      width: 84px;
+      height: 62px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+    }
+
+    .thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .link-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .link-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+    }
+
+    .tag-city {
+      color: #93C5FD;
+      background: rgba(20, 110, 245, 0.16);
+    }
+
+    .link-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .arrow-icon {
+      color: var(--text-dim);
+      transition: all var(--transition);
+      flex-shrink: 0;
+      padding-right: 4px;
+    }
+
+    /* Compact Secondary Links */
+    .compact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .compact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all var(--transition);
+    }
+
+    .compact-link:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .compact-link span {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* Footer */
+    .hub-footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-dim);
+    }
+
+    /* Quick Inquiry Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #121215;
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-head h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.3rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: #09090B;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--wf-blue);
+    }
+
+    .modal-success {
+      display: none;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86EFAC;
+      font-size: 0.85rem;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .action-row {
+        grid-template-columns: 1fr;
+      }
+
+      .compact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .thumb {
+        width: 72px;
+        height: 54px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Webflow-style Minimal Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">K</span>
+        kishorkarthik
+      </a>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>Open for Q4/Q1 builds</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Centered Linktree Directory -->
+  <main class="hub">
+    <section class="profile">
+      <div class="profile-top">
+        <div class="avatar">KK</div>
+        <div class="profile-title">
+          <h1>Kishor Karthik</h1>
+          <p>Independent Web Designer & Frontend Developer</p>
+        </div>
+      </div>
+
+      <p class="bio">
+        I build fast, conversion-focused websites for businesses and brands. Explore three live client concepts crafted for Chennai & Coimbatore industries below.
+      </p>
+
+      <div class="action-row">
+        <button type="button" class="btn-wf" id="openInquiryBtn">
+          Start a Website Project
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </button>
+        <button type="button" class="btn-secondary" id="copyEmailBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span id="copyText">Copy Email</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Live Demos Directory -->
+    <div class="group-label">
+      <span>Live Client Demos (03)</span>
+      <span>Click to launch</span>
+    </div>
+
+    <div class="link-stack">
+      <!-- Demo 1 -->
+      <a href="demos/mylapore-roast.html" target="_blank" rel="noopener" class="link-card">
+        <div class="thumb">
+          <svg viewBox="0 0 120 88" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="88" fill="#F7F2EB"/>
+            <rect width="120" height="16" fill="#2C1A12"/>
+            <circle cx="88" cy="48" r="22" fill="#2C1A12"/>
+            <circle cx="88" cy="48" r="14" fill="#C88A36"/>
+            <rect x="10" y="28" width="44" height="6" rx="2" fill="#2C1A12"/>
+            <rect x="10" y="38" width="34" height="6" rx="2" fill="#2C1A12"/>
+            <rect x="10" y="54" width="32" height="11" rx="3" fill="#C88A36"/>
+          </svg>
+        </div>
+        <div class="link-content">
+          <div class="link-meta">
+            <span class="tag tag-city">Chennai</span>
+            <span class="tag">Specialty Café</span>
+          </div>
+          <div class="link-title">Mylapore Roast & Crumbs</div>
+          <div class="link-desc">Filter kaapi menu tabs & table/bean pre-order flow</div>
+        </div>
+        <svg class="arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </a>
+
+      <!-- Demo 2 -->
+      <a href="demos/kovai-axis.html" target="_blank" rel="noopener" class="link-card">
+        <div class="thumb">
+          <svg viewBox="0 0 120 88" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="88" fill="#0F172A"/>
+            <rect x="10" y="18" width="28" height="6" rx="2" fill="#0284C7"/>
+            <rect x="10" y="30" width="52" height="7" rx="2" fill="#FFFFFF"/>
+            <rect x="10" y="41" width="40" height="7" rx="2" fill="#FFFFFF"/>
+            <rect x="10" y="57" width="36" height="11" rx="2" fill="#F59E0B"/>
+            <circle cx="90" cy="46" r="18" stroke="#0284C7" stroke-width="3.5" fill="none" stroke-dasharray="8 4"/>
+            <circle cx="90" cy="46" r="8" stroke="#F59E0B" stroke-width="2.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="link-content">
+          <div class="link-meta">
+            <span class="tag tag-city">Coimbatore</span>
+            <span class="tag">CNC & B2B</span>
+          </div>
+          <div class="link-title">Kovai Axis Precision</div>
+          <div class="link-desc">Machinery matrix & instant CAD/material RFQ estimator</div>
+        </div>
+        <svg class="arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </a>
+
+      <!-- Demo 3 -->
+      <a href="demos/ecr-breeze.html" target="_blank" rel="noopener" class="link-card">
+        <div class="thumb">
+          <svg viewBox="0 0 120 88" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="88" fill="#FAF8F5"/>
+            <rect x="66" y="0" width="54" height="88" fill="#114B5F"/>
+            <circle cx="98" cy="24" r="9" fill="#D96B43"/>
+            <path d="M66 64 Q84 56 102 64 T120 64 L120 88 L66 88 Z" fill="#1A6B85"/>
+            <rect x="10" y="22" width="44" height="6" rx="2" fill="#114B5F"/>
+            <rect x="10" y="33" width="34" height="6" rx="2" fill="#114B5F"/>
+            <rect x="10" y="52" width="36" height="11" rx="3" fill="#D96B43"/>
+          </svg>
+        </div>
+        <div class="link-content">
+          <div class="link-meta">
+            <span class="tag tag-city">Chennai • ECR</span>
+            <span class="tag">Boutique Stay</span>
+          </div>
+          <div class="link-title">ECR Breeze Courtyard</div>
+          <div class="link-desc">Coastal villa showcase & live INR stay rate calculator</div>
+        </div>
+        <svg class="arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </a>
+    </div>
+
+    <!-- Social / Direct Links -->
+    <div class="group-label">
+      <span>Connect & Profiles</span>
+    </div>
+
+    <div class="compact-grid">
+      <a href="https://github.com/kishorkarthik" target="_blank" rel="noopener" class="compact-link">
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </span>
+        <span style="color: var(--text-dim); font-size: 0.78rem;">@kishorkarthik ↗</span>
+      </a>
+
+      <a href="https://x.com/kishorkarthik_" target="_blank" rel="noopener" class="compact-link">
+        <span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          X (Twitter)
+        </span>
+        <span style="color: var(--text-dim); font-size: 0.78rem;">@kishorkarthik_ ↗</span>
+      </a>
+    </div>
+
+    <footer class="hub-footer">
+      <span>kishorkarthik</span>
+      <span>Tamil Nadu, IN</span>
+    </footer>
+  </main>
+
+  <!-- Project Inquiry Modal -->
+  <div class="modal-backdrop" id="inquiryModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Start a Project</h2>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close">×</button>
+      </div>
+      <form id="quickForm">
+        <div class="field">
+          <label for="qName">YOUR NAME</label>
+          <input type="text" id="qName" placeholder="Karthik Subramanian" required />
+        </div>
+        <div class="field">
+          <label for="qContact">EMAIL OR WHATSAPP</label>
+          <input type="text" id="qContact" placeholder="name@business.in" required />
+        </div>
+        <div class="field">
+          <label for="qScope">WHAT ARE WE BUILDING?</label>
+          <select id="qScope">
+            <option value="Business / Brand Website">Business / Brand Website</option>
+            <option value="Landing Page / Redesign">Landing Page / Redesign</option>
+            <option value="Hospitality / Café / Retail Site">Hospitality / Café / Retail Site</option>
+            <option value="Industrial / B2B Catalog">Industrial / B2B Catalog</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qNotes">BRIEF DETAILS</label>
+          <textarea id="qNotes" rows="3" placeholder="Share your timeline or reference link..." required></textarea>
+        </div>
+        <button type="submit" class="btn-wf" style="width: 100%;">Send Inquiry →</button>
+        <div class="modal-success" id="modalSuccess"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Copy Email Button
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyText = document.getElementById('copyText');
+    const emailAddress = 'hello@kishorkarthik.in';
+
+    copyEmailBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(emailAddress).then(() => {
+        copyText.textContent = 'Copied!';
+        setTimeout(() => {
+          copyText.textContent = 'Copy Email';
+        }, 2000);
+      });
+    });
+
+    // Modal Controls
+    const inquiryModal = document.getElementById('inquiryModal');
+    const openInquiryBtn = document.getElementById('openInquiryBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const quickForm = document.getElementById('quickForm');
+    const modalSuccess = document.getElementById('modalSuccess');
+
+    openInquiryBtn.addEventListener('click', () => {
+      inquiryModal.classList.add('open');
+      inquiryModal.setAttribute('aria-hidden', 'false');
+    });
+
+    const closeModal = () => {
+      inquiryModal.classList.remove('open');
+      inquiryModal.setAttribute('aria-hidden', 'true');
+    };
+
+    closeModalBtn.addEventListener('click', closeModal);
+    inquiryModal.addEventListener('click', (e) => {
+      if (e.target === inquiryModal) closeModal();
+    });
+
+    quickForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('qName').value.trim();
+      const scope = document.getElementById('qScope').value;
+      modalSuccess.style.display = 'block';
+      modalSuccess.textContent = `Got it, ${name}! Your ${scope} brief is in—kishorkarthik will reply within 24 hours.`;
+      quickForm.reset();
+    });
+  </script>
+</body>
+</html>
